@@ -4,168 +4,520 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entre Fios — Tranças, cuidado e identidade</title>
-<meta name="description" content="Entre Fios — portfólio de tranças e penteados. Tranças, cuidado e identidade.">
+<meta name="description" content="Entre Fios — catálogo e portfólio de tranças e penteados. Tranças, cuidado e identidade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bege:#F6F0E6; --marrom:#765746; --terracota:#B87559;
-  --oliva:#73775A; --areia:#E8DCCB; --branco:#FFFDF9;
-  --sombra:0 10px 30px rgba(118,87,70,.10);
-  --sombra-hover:0 18px 40px rgba(118,87,70,.16);
-  --raio:22px; --transicao:.35s cubic-bezier(.2,.7,.2,1);
+  /* Paleta base da marca */
+  --bege:#F6F0E6;
+  --marrom:#765746;
+  --terracota:#B87559;
+  --oliva:#73775A;
+  --areia:#E8DCCB;
+
+  /* Tons editoriais derivados (para contraste e profundidade) */
+  --terracota-escuro:#8E4F37;
+  --terracota-vivo:#C96A46;
+  --creme:#FBF6EE;
+  --carvao:#3B2820;
+  --linha:rgba(118,87,70,.16);
+
+  --radius:26px;
+  --radius-sm:16px;
+  --shadow:0 18px 50px rgba(59,40,32,.12);
+  --shadow-soft:0 8px 24px rgba(59,40,32,.08);
+  --ease:.4s cubic-bezier(.2,.7,.2,1);
 }
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--bege);color:var(--marrom);line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.12}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  background:var(--creme);
+  color:var(--carvao);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+h1,h2,h3,.serif{
+  font-family:'Cormorant Garamond',Georgia,serif;
+  font-weight:600;
+  line-height:1.05;
+  letter-spacing:-.01em;
+}
 a{color:inherit;text-decoration:none}
 img{max-width:100%;display:block}
 button{font-family:inherit}
+::selection{background:var(--terracota);color:var(--creme)}
 
-/* progresso */
-#progresso{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--terracota),var(--oliva));z-index:100;transition:width .1s linear}
+/* ===== BARRA DE PROGRESSO ===== */
+#progresso{
+  position:fixed;top:0;left:0;height:3px;width:0;
+  background:linear-gradient(90deg,var(--terracota),var(--oliva));
+  z-index:200;transition:width .1s linear;
+}
 
-/* header */
-header{position:sticky;top:0;z-index:90;background:rgba(246,240,230,.86);backdrop-filter:saturate(140%) blur(12px);border-bottom:1px solid rgba(118,87,70,.10);transition:var(--transicao)}
-header.compacto{box-shadow:0 6px 24px rgba(118,87,70,.08)}
-nav{max-width:1120px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;letter-spacing:.2px}
+/* ===== HEADER ===== */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(251,246,238,.88);
+  backdrop-filter:blur(14px) saturate(150%);
+  border-bottom:1px solid var(--linha);
+  transition:var(--ease);
+}
+header.compacto{box-shadow:0 8px 30px rgba(59,40,32,.08)}
+nav{
+  max-width:1200px;margin:auto;padding:14px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:700;letter-spacing:.3px;
+}
+.logo svg{width:26px;height:26px;color:var(--terracota)}
 .logo em{font-style:normal;color:var(--terracota)}
-.menu{display:flex;gap:22px;font-size:.86rem;font-weight:500}
-.menu a{position:relative;padding:6px 0;color:var(--marrom);transition:color var(--transicao)}
-.menu a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--terracota);border-radius:2px;transition:width var(--transicao)}
+
+.menu{display:flex;gap:24px;font-size:.85rem;font-weight:500}
+.menu a{position:relative;padding:6px 0;transition:color var(--ease)}
+.menu a::after{
+  content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
+  background:var(--terracota);border-radius:2px;transition:width var(--ease);
+}
 .menu a:hover,.menu a.ativo{color:var(--terracota)}
 .menu a:hover::after,.menu a.ativo::after{width:100%}
-.menu-toggle{display:none;background:none;border:none;font-size:1.5rem;color:var(--marrom);cursor:pointer}
 
-/* hero */
-.hero{position:relative;overflow:hidden;text-align:center;padding:120px 24px 100px}
-.hero-fios{position:absolute;inset:0;width:100%;height:100%;opacity:.35;pointer-events:none}
-.hero-fios path{fill:none;stroke:var(--terracota);stroke-width:1.1;stroke-dasharray:1200;stroke-dashoffset:1200;animation:desenhar 6s ease forwards}
-.hero-fios path:nth-child(2){animation-delay:.6s;stroke:var(--oliva)}
-.hero-fios path:nth-child(3){animation-delay:1.2s}
-.hero-fios path:nth-child(4){animation-delay:1.8s;stroke:var(--oliva)}
-@keyframes desenhar{to{stroke-dashoffset:0}}
-.hero-conteudo{position:relative;max-width:820px;margin:auto}
-.eyebrow{font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota);font-weight:600;margin-bottom:14px}
-.hero h1{font-size:clamp(2.8rem,8vw,5.4rem);letter-spacing:-.5px;margin-bottom:6px}
-.hero .slogan{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.15rem,2.6vw,1.65rem);color:var(--terracota);margin-bottom:34px}
-.hero-acoes{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.menu-toggle{
+  display:none;background:none;border:none;font-size:1.5rem;
+  color:var(--carvao);cursor:pointer;
+}
 
-/* botões */
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--terracota);color:#fff;padding:14px 28px;border-radius:999px;font-weight:600;font-size:.92rem;border:none;cursor:pointer;transition:var(--transicao);box-shadow:0 8px 20px rgba(184,117,89,.28)}
-.btn:hover{background:var(--marrom);transform:translateY(-2px);box-shadow:0 12px 26px rgba(118,87,70,.30)}
-.btn.ghost{background:transparent;color:var(--marrom);border:1.6px solid var(--marrom);box-shadow:none}
-.btn.ghost:hover{background:var(--marrom);color:var(--bege)}
+/* ===== HERO EDITORIAL ===== */
+.hero{
+  position:relative;
+  background:var(--terracota-escuro);
+  color:var(--creme);
+  overflow:hidden;
+  padding:0;
+}
+.hero-grid{
+  max-width:1200px;margin:auto;
+  display:grid;grid-template-columns:1.05fr .95fr;
+  min-height:min(88vh,760px);
+}
+.hero-texto{
+  padding:96px 24px 88px 48px;
+  display:flex;flex-direction:column;justify-content:center;
+  position:relative;z-index:2;
+}
+.hero-simbolo{
+  width:52px;height:52px;border-radius:50%;
+  border:1.5px solid rgba(251,246,238,.45);
+  display:grid;place-items:center;margin-bottom:26px;
+  color:var(--creme);
+}
+.hero-simbolo svg{width:24px;height:24px}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+  font-weight:600;color:var(--areia);margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(3.2rem,7vw,5.6rem);
+  line-height:.94;margin-bottom:14px;
+}
+.hero h1 span{color:var(--areia);font-style:italic}
+.hero .slogan{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(1.2rem,2.2vw,1.55rem);
+  color:var(--areia);margin-bottom:34px;max-width:30ch;
+}
+.hero-acoes{display:flex;gap:12px;flex-wrap:wrap}
 
-/* seções */
-section{max-width:1120px;margin:auto;padding:84px 24px}
-.secao-topo{max-width:720px;margin-bottom:40px}
-.section-title{font-size:clamp(2rem,4.4vw,3rem);margin-bottom:12px}
-.lead{color:#5f4839;font-size:1.02rem}
-.divisor{width:56px;height:3px;border-radius:3px;background:var(--terracota);margin:16px 0 0}
+.hero-visual{
+  position:relative;
+  background:
+    linear-gradient(180deg,rgba(142,79,55,.25),rgba(142,79,55,.55)),
+    url('fotos/trabalho01.jpg') center/cover no-repeat,
+    var(--terracota);
+  min-height:360px;
+}
+.hero-visual::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 70% 20%,rgba(246,240,230,.18),transparent 55%);
+  pointer-events:none;
+}
 
-/* reveal */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.reveal.visivel{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero-fios path{animation:none;stroke-dashoffset:0}}
+/* ===== BOTÕES ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--creme);color:var(--terracota-escuro);
+  padding:14px 28px;border-radius:999px;
+  font-weight:600;font-size:.9rem;
+  border:none;cursor:pointer;
+  transition:var(--ease);
+  box-shadow:0 10px 24px rgba(0,0,0,.14);
+}
+.btn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.2)}
+.btn.dark{background:var(--carvao);color:var(--creme);box-shadow:0 10px 24px rgba(59,40,32,.24)}
+.btn.dark:hover{background:var(--terracota-escuro)}
+.btn.outline{
+  background:transparent;color:var(--creme);
+  border:1.5px solid rgba(251,246,238,.55);box-shadow:none;
+}
+.btn.outline:hover{background:rgba(251,246,238,.12);border-color:var(--creme)}
+.btn.small{padding:10px 20px;font-size:.82rem}
 
-/* cards */
-.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{position:relative;background:var(--branco);border-radius:var(--raio);padding:26px 24px;border:1px solid rgba(118,87,70,.10);box-shadow:0 4px 14px rgba(118,87,70,.05);transition:var(--transicao);overflow:hidden}
-.card::before{content:"";position:absolute;left:0;top:0;height:100%;width:4px;background:var(--terracota);transform:scaleY(0);transform-origin:top;transition:transform var(--transicao)}
-.card:hover{transform:translateY(-5px);box-shadow:var(--sombra-hover);border-color:rgba(184,117,89,.30)}
-.card:hover::before{transform:scaleY(1)}
-.card .icone{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--areia);color:var(--terracota);margin-bottom:14px}
-.card h3{font-size:1.35rem;margin-bottom:6px}
-.card p{font-size:.9rem;color:#6b5344}
+/* ===== SEÇÕES ===== */
+section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
+.bloco-topo{max-width:760px;margin-bottom:48px}
+.bloco-topo .eyebrow{color:var(--terracota)}
+.titulo{
+  font-size:clamp(2.2rem,4.6vw,3.4rem);
+  margin-bottom:14px;color:var(--carvao);
+}
+.lead{color:#5d4537;font-size:1.02rem}
+.divisor{
+  width:52px;height:3px;border-radius:3px;
+  background:var(--terracota);margin-top:18px;
+}
 
-/* galeria */
-.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.filtro{padding:9px 20px;border-radius:999px;border:1.4px solid rgba(118,87,70,.35);background:transparent;color:var(--marrom);cursor:pointer;font-size:.84rem;font-weight:500;transition:var(--transicao)}
+/* ===== FAIXA DE ÍCONES (INFO RÁPIDA) ===== */
+.faixa-info{
+  background:var(--areia);
+  border-block:1px solid var(--linha);
+}
+.faixa-info-grid{
+  max-width:1200px;margin:auto;padding:28px 24px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+}
+.faixa-item{display:flex;gap:12px;align-items:flex-start}
+.faixa-item .ic{
+  width:38px;height:38px;border-radius:12px;flex:0 0 38px;
+  background:var(--creme);color:var(--terracota);
+  display:grid;place-items:center;border:1px solid var(--linha);
+}
+.faixa-item h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.86rem;font-weight:700;margin-bottom:2px}
+.faixa-item p{font-size:.78rem;color:#6b5344}
+
+/* ===== SOBRE ===== */
+.sobre-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
+}
+.sobre-cards{display:grid;gap:14px;margin-top:28px}
+.mini-card{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--creme);border:1px solid var(--linha);
+  border-radius:18px;padding:18px 20px;
+  box-shadow:var(--shadow-soft);
+  transition:var(--ease);
+}
+.mini-card:hover{transform:translateY(-3px);border-color:rgba(184,117,89,.4)}
+.mini-card .ic{
+  width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+  background:var(--areia);color:var(--terracota);
+  display:grid;place-items:center;
+}
+.mini-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:2px}
+.mini-card p{font-size:.84rem;color:#6b5344}
+
+.sobre-visual{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  aspect-ratio:4/4.6;background:var(--areia);box-shadow:var(--shadow);
+}
+.sobre-visual img{width:100%;height:100%;object-fit:cover}
+.sobre-visual .selo{
+  position:absolute;left:18px;bottom:18px;
+  background:rgba(251,246,238,.94);color:var(--carvao);
+  padding:12px 18px;border-radius:16px;
+  font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  box-shadow:0 10px 24px rgba(0,0,0,.16);
+  backdrop-filter:blur(6px);
+}
+.sobre-visual .selo small{
+  display:block;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--terracota);font-weight:700;
+}
+
+/* ===== DIVISÕES & TIPOS (CARDS) ===== */
+.grid-cards{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+}
+.card{
+  position:relative;background:var(--creme);
+  border-radius:var(--radius-sm);padding:26px 24px;
+  border:1px solid var(--linha);
+  box-shadow:0 4px 14px rgba(59,40,32,.04);
+  transition:var(--ease);overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;left:0;top:0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--terracota),var(--oliva));
+  transform:scaleX(0);transform-origin:left;transition:transform var(--ease);
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(184,117,89,.35)}
+.card:hover::before{transform:scaleX(1)}
+.card .icone{
+  width:44px;height:44px;border-radius:14px;
+  background:var(--areia);color:var(--terracota);
+  display:grid;place-items:center;font-size:1.1rem;margin-bottom:16px;
+}
+.card h3{font-size:1.35rem;margin-bottom:6px;color:var(--carvao)}
+.card p{font-size:.88rem;color:#6b5344}
+
+/* ===== GALERIA / PORTFÓLIO ===== */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filtro{
+  padding:9px 20px;border-radius:999px;
+  border:1.4px solid rgba(118,87,70,.3);
+  background:transparent;color:var(--marrom);
+  cursor:pointer;font-size:.82rem;font-weight:600;
+  transition:var(--ease);
+}
 .filtro:hover{border-color:var(--terracota);color:var(--terracota)}
-.filtro.ativo{background:var(--marrom);border-color:var(--marrom);color:var(--bege)}
-.galeria{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-.foto{position:relative;border-radius:18px;overflow:hidden;cursor:pointer;aspect-ratio:4/5;background:var(--areia);box-shadow:0 6px 18px rgba(118,87,70,.08);transition:var(--transicao)}
-.foto:hover{transform:translateY(-4px);box-shadow:var(--sombra-hover)}
+.filtro.ativo{background:var(--carvao);border-color:var(--carvao);color:var(--creme)}
+
+.galeria{
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+}
+.foto{
+  position:relative;border-radius:var(--radius-sm);overflow:hidden;
+  cursor:pointer;aspect-ratio:4/5;background:var(--areia);
+  box-shadow:0 8px 22px rgba(59,40,32,.08);transition:var(--ease);
+}
+.foto:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .foto img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
 .foto:hover img{transform:scale(1.07)}
-.foto .tag{position:absolute;left:12px;bottom:12px;background:rgba(246,240,230,.94);color:var(--marrom);padding:6px 14px;border-radius:999px;font-size:.76rem;font-weight:600;backdrop-filter:blur(4px)}
-.foto .ver{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,transparent 40%,rgba(118,87,70,.55));color:#fff;font-family:'Cormorant Garamond',serif;font-size:1.2rem;opacity:0;transition:opacity var(--transicao)}
+.foto .tag{
+  position:absolute;left:12px;bottom:12px;
+  background:rgba(251,246,238,.94);color:var(--carvao);
+  padding:6px 14px;border-radius:999px;font-size:.74rem;font-weight:700;
+  backdrop-filter:blur(4px);
+}
+.foto .ver{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,transparent 45%,rgba(59,40,32,.62));
+  color:var(--creme);font-family:'Cormorant Garamond',serif;font-size:1.25rem;
+  opacity:0;transition:opacity var(--ease);
+}
 .foto:hover .ver{opacity:1}
 
-/* tabela */
-.tabela-wrap{border-radius:var(--raio);overflow:hidden;border:1px solid rgba(118,87,70,.12);box-shadow:0 6px 18px rgba(118,87,70,.06);background:var(--branco)}
-table{width:100%;border-collapse:collapse}
-th,td{padding:16px 22px;text-align:left;font-size:.93rem}
-th{background:var(--areia);font-family:'Cormorant Garamond',serif;font-size:1.12rem;font-weight:600;color:var(--marrom)}
-td:last-child{text-align:right;font-weight:600;color:var(--terracota);white-space:nowrap}
-tr+tr td{border-top:1px solid rgba(118,87,70,.08)}
-tbody tr{transition:background var(--transicao)}
-tbody tr:hover{background:rgba(232,220,203,.35)}
+/* ===== CATÁLOGO DE SERVIÇOS + VALORES ===== */
+.catalogo-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start;
+}
+.painel-tabela{
+  background:var(--creme);border-radius:var(--radius);
+  border:1px solid var(--linha);overflow:hidden;box-shadow:var(--shadow-soft);
+}
+.tabela-servicos{width:100%;border-collapse:collapse}
+.tabela-servicos th,.tabela-servicos td{padding:16px 20px;text-align:left;font-size:.9rem}
+.tabela-servicos th{
+  background:var(--areia);font-family:'Cormorant Garamond',serif;
+  font-size:1.12rem;font-weight:600;color:var(--carvao);
+}
+.tabela-servicos td:last-child{text-align:right;font-weight:700;color:var(--terracota);white-space:nowrap}
+.tabela-servicos tr+tr td{border-top:1px solid var(--linha)}
+.tabela-servicos tbody tr{transition:background var(--ease)}
+.tabela-servicos tbody tr:hover{background:rgba(232,220,203,.4)}
 
-/* abas */
-.abas{border-radius:var(--raio);overflow:hidden;border:1px solid rgba(118,87,70,.12);background:var(--branco)}
+.bloco-destaque{
+  background:var(--terracota-escuro);color:var(--creme);
+  border-radius:var(--radius);padding:34px;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.bloco-destaque h3{font-size:1.9rem;margin-bottom:10px}
+.bloco-destaque p{font-size:.9rem;opacity:.9;margin-bottom:18px}
+.bloco-destaque .fatores{display:grid;gap:8px;margin-bottom:22px}
+.bloco-destaque .fatores li{
+  list-style:none;font-size:.86rem;display:flex;gap:10px;align-items:flex-start;
+}
+.bloco-destaque .fatores li::before{
+  content:"";flex:0 0 7px;height:7px;border-radius:50%;
+  background:var(--areia);margin-top:7px;
+}
+.bloco-destaque::after{
+  content:"";position:absolute;right:-60px;bottom:-60px;
+  width:200px;height:200px;border-radius:50%;
+  border:28px solid rgba(246,240,230,.08);
+  pointer-events:none;
+}
+
+/* ===== ABAS CUIDADOS ===== */
+.abas{
+  border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--linha);background:var(--creme);
+  box-shadow:var(--shadow-soft);
+}
 .abas-botoes{display:flex;background:var(--areia);position:relative}
-.abas-botoes button{flex:1;padding:18px 10px;background:none;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--marrom);transition:color var(--transicao);position:relative;z-index:1}
+.abas-botoes button{
+  flex:1;padding:18px 10px;background:none;border:none;cursor:pointer;
+  font-family:'Cormorant Garamond',serif;font-size:1.18rem;color:var(--marrom);
+  transition:color var(--ease);position:relative;z-index:1;
+}
 .abas-botoes button.ativo{color:var(--terracota);font-weight:700}
-.abas-indicador{position:absolute;bottom:0;height:3px;background:var(--terracota);border-radius:3px;transition:left var(--transicao),width var(--transicao)}
-.abas-conteudo{padding:28px 30px}
+.abas-indicador{
+  position:absolute;bottom:0;height:3px;background:var(--terracota);
+  border-radius:3px;transition:left var(--ease),width var(--ease);
+}
+.abas-conteudo{padding:30px 32px}
 .painel{display:none;animation:aparecer .4s ease}
 .painel.ativo{display:block}
 @keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .painel ul{list-style:none;display:grid;gap:12px}
-.painel li{display:flex;gap:12px;align-items:flex-start;font-size:.95rem}
-.painel li::before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--terracota);margin-top:8px}
+.painel li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem}
+.painel li::before{
+  content:"";flex:0 0 8px;height:8px;border-radius:50%;
+  background:var(--terracota);margin-top:8px;
+}
 
-/* formulário */
-.form-wrap{background:var(--branco);border-radius:var(--raio);padding:32px;border:1px solid rgba(118,87,70,.12);box-shadow:var(--sombra);display:grid;gap:16px;max-width:640px;margin:auto}
+/* ===== CONTATO / ORÇAMENTO ===== */
+.contato-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
+}
+.contato-info h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin-bottom:14px}
+.contato-info p{color:#5d4537;margin-bottom:24px}
+.contato-lista{display:grid;gap:12px}
+.contato-lista a,.contato-lista div{
+  display:flex;gap:12px;align-items:center;
+  background:var(--creme);border:1px solid var(--linha);
+  padding:14px 18px;border-radius:16px;
+  font-size:.9rem;font-weight:600;transition:var(--ease);
+}
+.contato-lista a:hover{border-color:var(--terracota);transform:translateX(4px)}
+.contato-lista .ic{
+  width:36px;height:36px;border-radius:10px;flex:0 0 36px;
+  background:var(--areia);color:var(--terracota);
+  display:grid;place-items:center;
+}
+
+.form-wrap{
+  background:var(--creme);border-radius:var(--radius);
+  padding:32px;border:1px solid var(--linha);
+  box-shadow:var(--shadow);display:grid;gap:16px;
+}
 .campo{display:grid;gap:6px}
-.campo label{font-size:.84rem;font-weight:600}
-.campo input,.campo select,.campo textarea{width:100%;padding:13px 16px;border-radius:14px;border:1.4px solid rgba(118,87,70,.18);background:var(--bege);color:var(--marrom);font-family:inherit;font-size:.95rem;transition:border-color var(--transicao),box-shadow var(--transicao)}
-.campo input:focus,.campo select:focus,.campo textarea:focus{outline:none;border-color:var(--terracota);box-shadow:0 0 0 4px rgba(184,117,89,.14)}
-.campo textarea{min-height:88px;resize:vertical}
-.form-wrap .btn{justify-content:center;width:100%}
+.campo label{font-size:.82rem;font-weight:700;color:var(--carvao)}
+.campo input,.campo select,.campo textarea{
+  width:100%;padding:13px 16px;border-radius:14px;
+  border:1.4px solid rgba(118,87,70,.2);
+  background:var(--bege);color:var(--carvao);
+  font-family:inherit;font-size:.94rem;
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.campo input:focus,.campo select:focus,.campo textarea:focus{
+  outline:none;border-color:var(--terracota);
+  box-shadow:0 0 0 4px rgba(184,117,89,.15);
+}
+.campo textarea{min-height:84px;resize:vertical}
+.form-wrap .btn{width:100%}
 
-/* modal */
-.modal{position:fixed;inset:0;z-index:120;background:rgba(60,45,35,.88);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:24px}
+/* ===== MODAL / LIGHTBOX ===== */
+.modal{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(59,40,32,.9);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;padding:24px;
+}
 .modal.aberto{display:flex;animation:aparecer .3s ease}
-.modal-caixa{background:var(--bege);border-radius:24px;overflow:hidden;max-width:860px;width:100%;max-height:90vh;display:grid;grid-template-columns:1.1fr 1fr;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.modal-caixa{
+  background:var(--creme);border-radius:24px;overflow:hidden;
+  max-width:880px;width:100%;max-height:90vh;
+  display:grid;grid-template-columns:1.1fr 1fr;
+  box-shadow:0 30px 80px rgba(0,0,0,.45);
+}
 .modal-caixa img{width:100%;height:100%;object-fit:cover;min-height:320px}
 .modal-info{padding:34px;display:flex;flex-direction:column;justify-content:center}
+.modal-info .cat{
+  display:inline-block;margin-bottom:14px;padding:5px 14px;border-radius:999px;
+  background:var(--areia);color:var(--terracota);
+  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+}
 .modal-info h3{font-size:2rem;margin-bottom:10px}
-.modal-info p{font-size:.95rem;color:#5f4839}
-.modal-info .cat{display:inline-block;margin-bottom:14px;padding:5px 14px;border-radius:999px;background:var(--areia);color:var(--terracota);font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.modal-fechar{position:fixed;top:22px;right:24px;width:46px;height:46px;border-radius:50%;background:var(--bege);border:none;font-size:1.3rem;color:var(--marrom);cursor:pointer;transition:var(--transicao)}
+.modal-info p{font-size:.94rem;color:#5d4537}
+.modal-fechar{
+  position:fixed;top:22px;right:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--creme);border:none;font-size:1.3rem;color:var(--carvao);
+  cursor:pointer;transition:var(--ease);
+}
 .modal-fechar:hover{transform:rotate(90deg)}
-.modal-seta{position:fixed;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:none;background:var(--bege);color:var(--marrom);font-size:1.2rem;cursor:pointer;transition:var(--transicao)}
-.modal-seta:hover{background:var(--terracota);color:#fff}
+.modal-seta{
+  position:fixed;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;border-radius:50%;border:none;
+  background:var(--creme);color:var(--carvao);font-size:1.2rem;
+  cursor:pointer;transition:var(--ease);
+}
+.modal-seta:hover{background:var(--terracota);color:var(--creme)}
 .modal-seta.anterior{left:22px}
 .modal-seta.proxima{right:22px}
-@media(max-width:720px){.modal-caixa{grid-template-columns:1fr}.modal-caixa img{min-height:220px;max-height:40vh}.modal-info{padding:24px}.modal-seta{display:none}}
 
-/* whatsapp */
-.zap{position:fixed;right:22px;bottom:22px;z-index:80;width:58px;height:58px;border-radius:50%;background:#25D366;color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(37,211,102,.42);transition:var(--transicao)}
+/* ===== WHATSAPP FLUTUANTE ===== */
+.zap{
+  position:fixed;right:22px;bottom:22px;z-index:90;
+  width:58px;height:58px;border-radius:50%;
+  background:#25D366;color:#fff;display:grid;place-items:center;
+  box-shadow:0 12px 30px rgba(37,211,102,.45);
+  transition:var(--ease);
+}
 .zap:hover{transform:scale(1.08) translateY(-2px)}
 .zap svg{width:28px;height:28px}
 
-/* footer */
-footer{background:var(--marrom);color:var(--bege);text-align:center;padding:52px 24px 40px}
-footer .logo{color:var(--bege);font-size:1.7rem}
-footer p{opacity:.82;font-size:.9rem;margin-top:6px}
-footer .fim{margin-top:22px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+/* ===== FOOTER ===== */
+footer{
+  background:var(--carvao);color:var(--bege);
+  padding:64px 24px 40px;text-align:center;
+  position:relative;overflow:hidden;
+}
+footer .logo{justify-content:center;color:var(--creme);font-size:1.9rem;margin-bottom:10px}
+footer p{opacity:.78;font-size:.88rem;margin-top:4px}
+footer .fim{
+  margin-top:26px;font-size:.72rem;letter-spacing:.16em;
+  text-transform:uppercase;opacity:.55;
+}
+footer .fios-deco{
+  position:absolute;left:0;right:0;bottom:-10px;height:90px;
+  opacity:.14;pointer-events:none;
+}
 
+/* ===== REVEAL ===== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visivel{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* ===== RESPONSIVO ===== */
+@media(max-width:960px){
+  .hero-grid,.sobre-grid,.catalogo-grid,.contato-grid{grid-template-columns:1fr}
+  .hero-texto{padding:76px 24px 56px}
+  .hero-visual{min-height:300px}
+  .faixa-info-grid{grid-template-columns:repeat(2,1fr)}
+}
 @media(max-width:820px){
-  .menu{position:fixed;top:62px;left:0;right:0;background:var(--bege);flex-direction:column;gap:0;padding:8px 0;border-bottom:1px solid rgba(118,87,70,.12);box-shadow:0 12px 30px rgba(118,87,70,.12);transform:translateY(-140%);transition:transform var(--transicao)}
+  .menu{
+    position:fixed;top:62px;left:0;right:0;
+    background:var(--creme);flex-direction:column;gap:0;
+    padding:8px 0;border-bottom:1px solid var(--linha);
+    box-shadow:0 12px 30px rgba(59,40,32,.12);
+    transform:translateY(-140%);transition:transform var(--ease);
+  }
   .menu.aberto{transform:translateY(0)}
-  .menu a{padding:14px 24px;border-bottom:1px solid rgba(118,87,70,.06)}
+  .menu a{padding:14px 24px;border-bottom:1px solid var(--linha)}
   .menu a::after{display:none}
   .menu-toggle{display:block}
-  section{padding:64px 20px}
+  section.bloco{padding:68px 20px}
   .abas-botoes button{font-size:1rem;padding:14px 6px}
   .abas-conteudo{padding:22px}
+  .modal-caixa{grid-template-columns:1fr}
+  .modal-caixa img{min-height:220px;max-height:40vh}
+  .modal-info{padding:24px}
+  .modal-seta{display:none}
+}
+@media(max-width:520px){
+  .faixa-info-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -173,15 +525,21 @@ footer .fim{margin-top:22px;font-size:.78rem;letter-spacing:.12em;text-transform
 
 <div id="progresso"></div>
 
+<!-- ===== HEADER ===== -->
 <header id="header">
   <nav>
-    <a href="#topo" class="logo">Entre <em>Fios</em></a>
+    <a href="#topo" class="logo">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M4 4c6 4 10 12 16 16M20 4C14 8 10 16 4 20M8 3c4 4 8 14 8 18"/>
+      </svg>
+      Entre <em>Fios</em>
+    </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
     <div class="menu" id="menu">
       <a href="#sobre">Sobre</a>
       <a href="#divisoes">Divisões</a>
       <a href="#tipos">Tranças</a>
-      <a href="#trabalhos">Trabalhos</a>
+      <a href="#trabalhos">Portfólio</a>
       <a href="#servicos">Serviços</a>
       <a href="#cuidados">Cuidados</a>
       <a href="#contato">Contato</a>
@@ -189,95 +547,166 @@ footer .fim{margin-top:22px;font-size:.78rem;letter-spacing:.12em;text-transform
   </nav>
 </header>
 
+<!-- ===== HERO ===== -->
 <section class="hero" id="topo">
-  <svg class="hero-fios" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 120 C 300 40, 900 220, 1200 120"/>
-    <path d="M0 240 C 300 160, 900 340, 1200 240"/>
-    <path d="M0 360 C 300 280, 900 460, 1200 360"/>
-    <path d="M0 480 C 300 400, 900 580, 1200 480"/>
-  </svg>
-  <div class="hero-conteudo">
-    <div class="eyebrow">Portfólio & Catálogo de Serviços</div>
-    <h1>Entre Fios</h1>
-    <p class="slogan">Tranças, cuidado e identidade.</p>
-    <div class="hero-acoes">
-      <a class="btn" href="#contato">Solicitar orçamento</a>
-      <a class="btn ghost" href="#trabalhos">Ver trabalhos</a>
+  <div class="hero-grid">
+    <div class="hero-texto">
+      <div class="hero-simbolo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M4 4c6 4 10 12 16 16M20 4C14 8 10 16 4 20"/>
+        </svg>
+      </div>
+      <div class="eyebrow">Portfólio & Catálogo</div>
+      <h1>Entre <span>Fios</span></h1>
+      <p class="slogan">Tranças, cuidado e identidade — feitas fio a fio, para valorizar a sua beleza natural.</p>
+      <div class="hero-acoes">
+        <a class="btn" href="#contato">Solicitar orçamento</a>
+        <a class="btn outline" href="#trabalhos">Ver portfólio</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ===== FAIXA DE INFO ===== -->
+<div class="faixa-info">
+  <div class="faixa-info-grid">
+    <div class="faixa-item">
+      <div class="ic">✿</div>
+      <div><h4>Atendimento cuidadoso</h4><p>Conversa e avaliação antes de cada penteado.</p></div>
+    </div>
+    <div class="faixa-item">
+      <div class="ic">✦</div>
+      <div><h4>Estilo natural</h4><p>Divisões, tranças e acabamentos personalizados.</p></div>
+    </div>
+    <div class="faixa-item">
+      <div class="ic">❋</div>
+      <div><h4>Orçamento na hora</h4><p>Envie sua referência pelo WhatsApp.</p></div>
+    </div>
+    <div class="faixa-item">
+      <div class="ic">✧</div>
+      <div><h4>Sem complicação</h4><p>Catálogo direto, sem login e sem cadastro.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SOBRE ===== -->
+<section class="bloco" id="sobre">
+  <div class="sobre-grid">
+    <div class="reveal">
+      <div class="eyebrow">Sobre</div>
+      <h2 class="titulo">Um trabalho feito fio a fio.</h2>
+      <p class="lead">
+        A Entre Fios nasceu do interesse pela beleza, pela criatividade e pelas diferentes
+        possibilidades que as tranças oferecem. Cada penteado é uma forma de expressão,
+        identidade e valorização da beleza natural.
+      </p>
+      <div class="divisor"></div>
+      <div class="sobre-cards">
+        <div class="mini-card">
+          <div class="ic">✿</div>
+          <div><h4>Formação</h4><p>Curso online de Trancista — [instituição].</p></div>
+        </div>
+        <div class="mini-card">
+          <div class="ic">✦</div>
+          <div><h4>Atendimento</h4><p>WhatsApp e ligação, com horário combinado.</p></div>
+        </div>
+        <div class="mini-card">
+          <div class="ic">❋</div>
+          <div><h4>Estilo</h4><p>Natural, artesanal e acolhedor.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-visual reveal">
+      <img src="fotos/trabalho02.jpg" alt="Trança tiara com cabelo cacheado"
+           onerror="this.src='https://placehold.co/700x800/E8DCCB/765746?text=Entre+Fios'">
+      <div class="selo">
+        <small>Entre Fios</small>
+        Tranças, cuidado e identidade.
+      </div>
     </div>
   </div>
 </section>
 
-<section id="sobre">
-  <div class="secao-topo reveal">
-    <div class="eyebrow">Sobre</div>
-    <h2 class="section-title">Um trabalho feito fio a fio.</h2>
-    <p class="lead">A Entre Fios nasceu do interesse pela beleza, pela criatividade e pelas diferentes possibilidades que as tranças oferecem. Cada penteado é uma forma de expressão, identidade e valorização da beleza natural.</p>
-    <div class="divisor"></div>
-  </div>
-  <div class="grid">
-    <div class="card reveal"><div class="icone">✿</div><h3>Formação</h3><p>Curso online de Trancista — [instituição].</p></div>
-    <div class="card reveal"><div class="icone">✦</div><h3>Atendimento</h3><p>WhatsApp e ligação, com horário combinado.</p></div>
-    <div class="card reveal"><div class="icone">❋</div><h3>Estilo</h3><p>Natural, artesanal e acolhedor.</p></div>
-  </div>
-</section>
-
-<section id="divisoes">
-  <div class="secao-topo reveal">
+<!-- ===== DIVISÕES ===== -->
+<section class="bloco" id="divisoes">
+  <div class="bloco-topo reveal">
     <div class="eyebrow">Conhecendo as divisões</div>
-    <h2 class="section-title">As divisões também fazem parte do penteado.</h2>
-    <p class="lead">Cada tipo de divisão cria um efeito visual diferente.</p>
+    <h2 class="titulo">As divisões também fazem parte do penteado.</h2>
+    <p class="lead">Cada tipo de divisão cria um efeito visual diferente — veja as possibilidades.</p>
     <div class="divisor"></div>
   </div>
-  <div class="grid" id="gridDivisoes"></div>
+  <div class="grid-cards" id="gridDivisoes"></div>
 </section>
 
-<section id="tipos">
-  <div class="secao-topo reveal">
+<!-- ===== TIPOS DE TRANÇAS ===== -->
+<section class="bloco" id="tipos">
+  <div class="bloco-topo reveal">
     <div class="eyebrow">Tipos de tranças</div>
-    <h2 class="section-title">Conheça algumas técnicas.</h2>
+    <h2 class="titulo">Conheça algumas técnicas.</h2>
+    <p class="lead">Técnicas com características próprias, acabamentos e aplicações diferentes.</p>
     <div class="divisor"></div>
   </div>
-  <div class="grid" id="gridTipos"></div>
+  <div class="grid-cards" id="gridTipos"></div>
 </section>
 
-<section id="trabalhos">
-  <div class="secao-topo reveal">
+<!-- ===== PORTFÓLIO ===== -->
+<section class="bloco" id="trabalhos">
+  <div class="bloco-topo reveal">
     <div class="eyebrow">Portfólio</div>
-    <h2 class="section-title">Um pouco da minha prática.</h2>
-    <p class="lead">Trabalhos realizados — clique em uma foto para ampliar.</p>
+    <h2 class="titulo">Um pouco da minha prática.</h2>
+    <p class="lead">Trabalhos realizados — toque em uma foto para ampliar e ver os detalhes.</p>
     <div class="divisor"></div>
   </div>
   <div class="filtros" id="filtros"></div>
   <div class="galeria" id="galeria"></div>
 </section>
 
-<section id="servicos">
-  <div class="secao-topo reveal">
-    <div class="eyebrow">Catálogo de serviços</div>
-    <h2 class="section-title">Conheça os serviços disponíveis.</h2>
-    <p class="lead">Valores a partir de — confirmados após avaliação.</p>
+<!-- ===== SERVIÇOS + VALORES ===== -->
+<section class="bloco" id="servicos">
+  <div class="bloco-topo reveal">
+    <div class="eyebrow">Catálogo & Valores</div>
+    <h2 class="titulo">Conheça os serviços disponíveis.</h2>
+    <p class="lead">Valores a partir de — confirmados após avaliação do modelo e do cabelo.</p>
     <div class="divisor"></div>
   </div>
-  <div class="tabela-wrap reveal">
-    <table>
-      <thead><tr><th>Serviço</th><th>Valor a partir de</th></tr></thead>
-      <tbody>
-        <tr><td>Nagô simples no topo</td><td>R$ ______</td></tr>
-        <tr><td>Tranças laterais</td><td>R$ ______</td></tr>
-        <tr><td>Boxeadora</td><td>R$ ______</td></tr>
-        <tr><td>Trança tiara</td><td>R$ ______</td></tr>
-        <tr><td>Twist</td><td>R$ ______</td></tr>
-        <tr><td>Tranças com pontas cacheadas</td><td>R$ ______</td></tr>
-        <tr><td>Outros modelos</td><td>Sob consulta</td></tr>
-      </tbody>
-    </table>
+  <div class="catalogo-grid">
+    <div class="painel-tabela reveal">
+      <table class="tabela-servicos">
+        <thead><tr><th>Serviço</th><th>A partir de</th></tr></thead>
+        <tbody>
+          <tr><td>Nagô simples no topo</td><td>R$ ______</td></tr>
+          <tr><td>Tranças laterais</td><td>R$ ______</td></tr>
+          <tr><td>Boxeadora</td><td>R$ ______</td></tr>
+          <tr><td>Trança tiara</td><td>R$ ______</td></tr>
+          <tr><td>Twist</td><td>R$ ______</td></tr>
+          <tr><td>Tranças com pontas cacheadas</td><td>R$ ______</td></tr>
+          <tr><td>Outros modelos</td><td>Sob consulta</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="bloco-destaque reveal">
+      <h3>O orçamento é personalizado.</h3>
+      <p>Os principais fatores considerados são:</p>
+      <ul class="fatores">
+        <li>Comprimento e volume do cabelo</li>
+        <li>Quantidade de divisões</li>
+        <li>Complexidade do desenho</li>
+        <li>Quantidade e tamanho das tranças</li>
+        <li>Materiais utilizados</li>
+        <li>Tempo de execução</li>
+      </ul>
+      <a class="btn" href="#contato">Solicitar orçamento</a>
+    </div>
   </div>
 </section>
 
-<section id="cuidados">
-  <div class="secao-topo reveal">
+<!-- ===== CUIDADOS ===== -->
+<section class="bloco" id="cuidados">
+  <div class="bloco-topo reveal">
     <div class="eyebrow">Cuidados e orientações</div>
-    <h2 class="section-title">Uma boa experiência começa com informação.</h2>
+    <h2 class="titulo">Uma boa experiência começa com informação.</h2>
+    <p class="lead">Veja o que fazer antes, durante e depois do atendimento.</p>
     <div class="divisor"></div>
   </div>
   <div class="abas reveal" id="abas">
@@ -286,37 +715,73 @@ footer .fim{margin-top:22px;font-size:.78rem;letter-spacing:.12em;text-transform
   </div>
 </section>
 
-<section id="contato">
-  <div class="secao-topo reveal" style="text-align:center;margin-left:auto;margin-right:auto">
-    <div class="eyebrow">Agendamentos e contato</div>
-    <h2 class="section-title">Vamos conversar sobre seu próximo penteado?</h2>
-    <p class="lead">Preencha e o site monta sua mensagem no WhatsApp.</p>
-  </div>
-  <form class="form-wrap reveal" id="formOrcamento">
-    <div class="campo"><label for="nome">Seu nome</label><input type="text" id="nome" required placeholder="Como posso te chamar?"></div>
-    <div class="campo"><label for="modelo">Modelo desejado</label>
-      <select id="modelo">
-        <option>Nagô simples no topo</option><option>Tranças laterais</option><option>Boxeadora</option>
-        <option>Trança tiara</option><option>Twist</option><option>Tranças com pontas cacheadas</option>
-        <option>Outro / sob consulta</option>
-      </select>
+<!-- ===== CONTATO ===== -->
+<section class="bloco" id="contato">
+  <div class="contato-grid">
+    <div class="contato-info reveal">
+      <div class="eyebrow">Agendamentos</div>
+      <h2 class="titulo">Vamos conversar sobre seu próximo penteado?</h2>
+      <p>Envie sua referência e solicite um orçamento. Cada atendimento é conversado previamente para que o modelo, os materiais e o orçamento sejam definidos.</p>
+      <div class="contato-lista">
+        <a href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener">
+          <span class="ic">✆</span> WhatsApp — [inserir número]
+        </a>
+        <a href="tel:SEUNUMERO">
+          <span class="ic">☎</span> Ligação — [inserir número]
+        </a>
+        <div><span class="ic">⌖</span> [Inserir cidade/bairro]</div>
+        <div><span class="ic">◷</span> [Inserir horários de atendimento]</div>
+      </div>
     </div>
-    <div class="campo"><label for="cabelo">Comprimento e volume do cabelo</label><textarea id="cabelo" placeholder="Ex.: cabelo longo, volume médio..."></textarea></div>
-    <div class="campo"><label for="material">Material (jumbo, cor, comprimento)</label><input type="text" id="material" placeholder="Ex.: jumbo marrom 120g"></div>
-    <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-  </form>
+
+    <form class="form-wrap reveal" id="formOrcamento">
+      <div class="campo">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" required placeholder="Como posso te chamar?">
+      </div>
+      <div class="campo">
+        <label for="modelo">Modelo desejado</label>
+        <select id="modelo">
+          <option>Nagô simples no topo</option>
+          <option>Tranças laterais</option>
+          <option>Boxeadora</option>
+          <option>Trança tiara</option>
+          <option>Twist</option>
+          <option>Tranças com pontas cacheadas</option>
+          <option>Outro / sob consulta</option>
+        </select>
+      </div>
+      <div class="campo">
+        <label for="cabelo">Comprimento e volume do cabelo</label>
+        <textarea id="cabelo" placeholder="Ex.: cabelo longo, volume médio..."></textarea>
+      </div>
+      <div class="campo">
+        <label for="material">Material (jumbo, cor, comprimento)</label>
+        <input type="text" id="material" placeholder="Ex.: jumbo marrom 120g">
+      </div>
+      <button class="btn dark" type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
 </section>
 
+<!-- ===== FOOTER ===== -->
 <footer>
-  <div class="logo">Entre Fios</div>
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="width:24px;height:24px;color:var(--areia)">
+      <path d="M4 4c6 4 10 12 16 16M20 4C14 8 10 16 4 20"/>
+    </svg>
+    Entre Fios
+  </div>
   <p>Tranças, cuidado e identidade.</p>
-  <p class="fim">Portfólio & catálogo de serviços</p>
+  <p class="fim">Portfólio & Catálogo de Serviços</p>
 </footer>
 
+<!-- ===== WHATSAPP FLUTUANTE ===== -->
 <a class="zap" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
 </a>
 
+<!-- ===== MODAL / LIGHTBOX ===== -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="modal-fechar" id="modalFechar" aria-label="Fechar">✕</button>
   <button class="modal-seta anterior" id="modalAnterior" aria-label="Anterior">‹</button>

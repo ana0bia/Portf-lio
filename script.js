@@ -1,3 +1,24 @@
+[/* ================= REVEAL (topo para evitar ReferenceError) ================= */
+let observador;
+
+function observarReveal(){
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visivel'));
+    return;
+  }
+  if (!observador) {
+    observador = new IntersectionObserver(entradas => {
+      entradas.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visivel');
+          observador.unobserve(e.target);
+        }
+      });
+    }, { threshold: .12 });
+  }
+  document.querySelectorAll('.reveal:not(.visivel)').forEach(el => observador.observe(el));
+}
+
 /* ================= DADOS ================= */
 const divisoes = [
   {t:"Divisão reta", d:"Linhas retas e organizadas, geralmente paralelas, criando um visual alinhado e clássico.", i:"≡"},
@@ -17,7 +38,7 @@ const tipos = [
   {t:"Pontas cacheadas", d:"Tranças com pontas soltas e finalização cacheada.", i:"≈"}
 ];
 
-/* Troque os src pelas suas fotos reais */
+/* Troque os caminhos abaixo pelas suas fotos reais */
 const trabalhos = [
   {img:"fotos/trabalho01.jpg", t:"Tranças embutidas", cat:"Boxeadora", d:"Divisões alinhadas, diferentes direções e acabamento com pontas soltas."},
   {img:"fotos/trabalho02.jpg", t:"Trança tiara", cat:"Tiara", d:"Trança contornando a região frontal com cabelo solto cacheado."},
@@ -161,6 +182,7 @@ window.addEventListener('resize', () => {
 });
 
 /* ================= FORMULÁRIO -> WHATSAPP ================= */
+/* ⚠️ TROQUE SEUNUMERO PELO SEU NÚMERO: 55 + DDD + número (ex.: 5511999999999) */
 document.getElementById('formOrcamento').onsubmit = e => {
   e.preventDefault();
   const nome     = document.getElementById('nome').value;
@@ -176,27 +198,6 @@ document.getElementById('formOrcamento').onsubmit = e => {
 
   window.open(`https://wa.me/SEUNUMERO?text=${encodeURIComponent(msg)}`, '_blank');
 };
-
-/* ================= REVEAL ================= */
-let observador;
-function observarReveal(){
-  if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visivel'));
-    return;
-  }
-  if (!observador) {
-    observador = new IntersectionObserver(entradas => {
-      entradas.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visivel');
-          observador.unobserve(e.target);
-        }
-      });
-    }, { threshold: .12 });
-  }
-  document.querySelectorAll('.reveal:not(.visivel)').forEach(el => observador.observe(el));
-}
-observarReveal();
 
 /* ================= HEADER + PROGRESSO + MENU ATIVO ================= */
 const header = document.getElementById('header');
@@ -224,4 +225,4 @@ onScroll();
 const menu = document.getElementById('menu');
 const toggle = document.getElementById('menuToggle');
 toggle.onclick = () => menu.classList.toggle('aberto');
-linksMenu.forEach(a => a.onclick = () => menu.classList.remove('aberto'));
+linksMenu.forEach(a => a.onclick = () => menu.classList.remove('aberto'));]
