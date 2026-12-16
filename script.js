@@ -1,4 +1,4 @@
-[/* ================= REVEAL (topo para evitar ReferenceError) ================= */
+/* ================= REVEAL (topo para evitar ReferenceError) ================= */
 let observador;
 
 function observarReveal(){
@@ -19,47 +19,162 @@ function observarReveal(){
   document.querySelectorAll('.reveal:not(.visivel)').forEach(el => observador.observe(el));
 }
 
-/* ================= DADOS ================= */
-const divisoes = [
-  {t:"Divisão reta", d:"Linhas retas e organizadas, geralmente paralelas, criando um visual alinhado e clássico.", i:"≡"},
-  {t:"Zigue-zague", d:"Linhas anguladas que criam desenhos geométricos e um visual diferenciado.", i:"⚡"},
-  {t:"Divisão lateral", d:"Seções direcionadas para um dos lados, acompanhando o formato da cabeça.", i:"↗"},
-  {t:"Divisão diagonal", d:"Linhas inclinadas que proporcionam movimento e diferentes distribuições.", i:"⟋"},
-  {t:"Divisão curva", d:"Seções arredondadas que acompanham trajetos curvos e criam desenhos fluidos.", i:"◠"},
-  {t:"Geométricas e combinadas", d:"Mistura de formatos, direções e tamanhos para desenhos personalizados.", i:"◇"}
+/* ================= DADOS: SERVIÇOS ================= */
+const servicos = [
+  {
+    t: "Nagô",
+    d: "Tranças feitas próximas ao couro cabeludo, acompanhando as divisões e o desenho escolhido. Uma opção versátil que permite diferentes composições, desde modelos mais simples até desenhos personalizados.",
+    ind: "Para quem busca um penteado com tranças embutidas e diferentes possibilidades de desenho.",
+    i: "❋"
+  },
+  {
+    t: "Tranças Boxeadoras",
+    d: "Duas tranças embutidas que acompanham o formato da cabeça, criando um visual marcante e prático. Uma escolha versátil para o dia a dia, atividades e ocasiões especiais.",
+    i: "⋈"
+  },
+  {
+    t: "Tranças Laterais",
+    d: "Penteados que exploram o direcionamento das tranças para uma das laterais da cabeça. Podem apresentar diferentes divisões e composições, criando um visual delicado ou mais destacado.",
+    i: "↔"
+  },
+  {
+    t: "Twist",
+    d: "Uma técnica de entrelaçamento de mechas que cria um efeito torcido. É uma alternativa para quem deseja experimentar diferentes texturas e estilos de penteado.",
+    i: "🌀"
+  },
+  {
+    t: "Trança Tiara",
+    d: "Uma trança trabalhada na parte superior da cabeça, formando um efeito semelhante ao de uma tiara. Uma opção delicada que pode complementar penteados soltos ou presos.",
+    i: "◯"
+  },
+  {
+    t: "Tranças com Pontas Cacheadas",
+    d: "Uma composição que une tranças na raiz e comprimento com pontas soltas e modeladas em cachos. O resultado combina diferentes texturas e cria um acabamento mais elaborado.",
+    i: "≈"
+  },
+  {
+    t: "Penteados e Finalizações",
+    d: "Modelagens e finalizações para valorizar os cabelos em diferentes ocasiões. As possibilidades podem incluir cachos, babyliss e composições com tranças.",
+    i: "✦"
+  }
 ];
 
-const tipos = [
-  {t:"Nagô", d:"Trança rente ao couro cabeludo, com adição gradual de mechas.", i:"❋"},
-  {t:"Boxeadora", d:"Geralmente duas tranças embutidas, uma de cada lado.", i:"⋈"},
-  {t:"Tranças laterais", d:"Tranças direcionadas para uma ou ambas as laterais.", i:"↔"},
-  {t:"Twist", d:"Entrelaçamento de duas mechas em formato de torção.", i:"🌀"},
-  {t:"Trança tiara", d:"Trança ao redor da região frontal, formando uma faixa.", i:"◯"},
-  {t:"Pontas cacheadas", d:"Tranças com pontas soltas e finalização cacheada.", i:"≈"}
-];
-
-/* Troque os caminhos abaixo pelas suas fotos reais */
+/* ================= DADOS: PORTFÓLIO ================= */
 const trabalhos = [
-  {img:"fotos/trabalho01.jpg", t:"Tranças embutidas", cat:"Boxeadora", d:"Divisões alinhadas, diferentes direções e acabamento com pontas soltas."},
-  {img:"fotos/trabalho02.jpg", t:"Trança tiara", cat:"Tiara", d:"Trança contornando a região frontal com cabelo solto cacheado."},
-  {img:"fotos/trabalho03.jpg", t:"Nagô com múltiplas divisões", cat:"Nagô", d:"Várias seções e linhas, com miçangas e pontas cacheadas."}
+  {
+    img: "fotos/trabalho01.jpg",
+    t: "Tranças embutidas",
+    cat: "Nagô",
+    d: "Tranças embutidas com divisões alinhadas, diferentes direções e acabamento com pontas soltas."
+  },
+  {
+    img: "fotos/trabalho02.jpg",
+    t: "Trança tiara",
+    cat: "Tiara",
+    d: "Penteado com trança tiara e modelagem delicada."
+  },
+  {
+    img: "fotos/trabalho03.jpg",
+    t: "Nagô com divisões tradicionais",
+    cat: "Nagô",
+    d: "Nagô com divisões tradicionais e acabamento caprichado."
+  }
 ];
 
-const cuidados = [
-  {t:"Antes", itens:["Envie uma fotografia atual do cabelo.","Escolha uma referência do penteado desejado.","Informe comprimento e volume.","Combine o uso de jumbo ou outros materiais.","Confirme valor e tempo estimado.","Informe sensibilidade no couro cabeludo."]},
-  {t:"Durante", itens:["O penteado não deve provocar dor intensa.","Evite repuxamento excessivo.","Comunique qualquer desconforto.","Respeite os limites do couro cabeludo e dos fios."]},
-  {t:"Depois", itens:["Evite puxar as tranças com força.","Siga as orientações de manutenção.","Observe sinais de irritação.","Procure orientação caso ocorram reações persistentes."]}
+/* ================= DADOS: CUIDADOS ================= */
+const cuidadosPos = [
+  "Evite puxar ou apertar as tranças.",
+  "Mantenha o couro cabeludo limpo, respeitando as necessidades do seu cabelo e do penteado.",
+  "Evite excesso de produtos que possam deixar resíduos.",
+  "Proteja os cabelos durante o sono, utilizando acessórios adequados.",
+  "Não prolongue o uso do penteado além do período recomendado.",
+  "Caso sinta dor, irritação ou desconforto persistente, procure orientação e considere retirar o penteado."
 ];
 
-/* ================= CARDS ================= */
-function criarCard(x){
+const cuidadosAtendimento = [
+  "Conversar sobre o estilo desejado antes de iniciar o procedimento.",
+  "Observar as características e necessidades dos cabelos.",
+  "Organizar as divisões e trabalhar com atenção aos detalhes.",
+  "Buscar um acabamento cuidadoso.",
+  "Orientar sobre os cuidados básicos após o atendimento."
+];
+
+/* ================= DADOS: FAQ ================= */
+const faq = [
+  {
+    p: "Preciso agendar com antecedência?",
+    r: "Sim. O atendimento é realizado mediante agendamento. Entre em contato para consultar os horários disponíveis."
+  },
+  {
+    p: "Como posso saber o valor do penteado que desejo?",
+    r: "Os valores iniciais estão disponíveis na seção de serviços. Para receber um orçamento mais preciso, envie uma mensagem informando o modelo desejado e, se possível, uma foto de referência."
+  },
+  {
+    p: "Posso levar uma referência de penteado?",
+    r: "Sim! Você pode enviar uma imagem ou apresentar uma referência do estilo que gostaria de fazer. Assim, podemos conversar sobre as possibilidades de execução."
+  },
+  {
+    p: "Quanto tempo demora para fazer uma trança?",
+    r: "O tempo varia conforme o modelo, a quantidade de divisões, o comprimento e o volume dos cabelos. A previsão pode ser informada durante o agendamento."
+  },
+  {
+    p: "Preciso levar algum material?",
+    r: "Essa informação será confirmada no momento do agendamento, de acordo com o penteado escolhido."
+  },
+  {
+    p: "Onde são realizados os atendimentos?",
+    r: "Os atendimentos acontecem em [INFORMAR LOCALIZAÇÃO OU REGIÃO]. Entre em contato para receber as informações completas."
+  }
+];
+
+/* ================= RENDER: SERVIÇOS ================= */
+const gridServicos = document.getElementById('gridServicos');
+servicos.forEach(s => {
   const el = document.createElement('div');
-  el.className = 'card reveal';
-  el.innerHTML = `<div class="icone">${x.i || '✦'}</div><h3>${x.t}</h3><p>${x.d}</p>`;
-  return el;
-}
-document.getElementById('gridDivisoes').append(...divisoes.map(criarCard));
-document.getElementById('gridTipos').append(...tipos.map(criarCard));
+  el.className = 'servico-card reveal';
+  el.innerHTML = `
+    <div class="icone">${s.i}</div>
+    <h3>${s.t}</h3>
+    <p>${s.d}</p>
+    ${s.ind ? `<div class="indicacao"><strong>Indicação:</strong> ${s.ind}</div>` : ''}
+    <div class="valor">
+      <span>A partir de</span>
+      <span>R$ [VALOR]</span>
+    </div>
+  `;
+  gridServicos.appendChild(el);
+});
+
+/* ================= RENDER: CUIDADOS ================= */
+const listaPos = document.getElementById('listaCuidadoPos');
+cuidadosPos.forEach(c => {
+  const li = document.createElement('li');
+  li.textContent = c;
+  listaPos.appendChild(li);
+});
+
+const listaAt = document.getElementById('listaCuidadoAtendimento');
+cuidadosAtendimento.forEach(c => {
+  const li = document.createElement('li');
+  li.textContent = c;
+  listaAt.appendChild(li);
+});
+
+/* ================= RENDER: FAQ ================= */
+const faqEl = document.getElementById('faq');
+faq.forEach(item => {
+  const div = document.createElement('div');
+  div.className = 'faq-item reveal';
+  div.innerHTML = `
+    <button>${item.p}<span>+</span></button>
+    <div class="resposta"><p>${item.r}</p></div>
+  `;
+  div.querySelector('button').onclick = () => {
+    const aberto = div.classList.toggle('aberto');
+    div.querySelector('span').textContent = aberto ? '−' : '+';
+  };
+  faqEl.appendChild(div);
+});
 
 /* ================= GALERIA + FILTROS ================= */
 const galeria = document.getElementById('galeria');
@@ -100,7 +215,7 @@ function renderGaleria(cat = 'Todos'){
 }
 renderGaleria();
 
-/* ================= MODAL ================= */
+/* ================= MODAL / LIGHTBOX ================= */
 const modal = document.getElementById('modal');
 let indiceAtual = 0;
 
@@ -141,46 +256,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') navegar(1);
 });
 
-/* ================= ABAS CUIDADOS ================= */
-const abasBotoes = document.getElementById('abasBotoes');
-const abasConteudo = document.getElementById('abasConteudo');
-const indicador = document.createElement('span');
-indicador.className = 'abas-indicador';
-abasBotoes.appendChild(indicador);
-
-cuidados.forEach((c, i) => {
-  const b = document.createElement('button');
-  b.textContent = c.t;
-  if (i === 0) b.classList.add('ativo');
-  b.onclick = () => ativarAba(i);
-  abasBotoes.appendChild(b);
-
-  const p = document.createElement('div');
-  p.className = 'painel' + (i === 0 ? ' ativo' : '');
-  p.innerHTML = `<ul>${c.itens.map(x => `<li>${x}</li>`).join('')}</ul>`;
-  abasConteudo.appendChild(p);
-});
-
-function ativarAba(i){
-  const botoes = abasBotoes.querySelectorAll('button');
-  const paineis = abasConteudo.querySelectorAll('.painel');
-  botoes.forEach((b, j) => b.classList.toggle('ativo', j === i));
-  paineis.forEach((p, j) => p.classList.toggle('ativo', j === i));
-
-  const b = botoes[i];
-  indicador.style.width = b.offsetWidth + 'px';
-  indicador.style.left = b.offsetLeft + 'px';
-}
-
-window.addEventListener('load', () => ativarAba(0));
-window.addEventListener('resize', () => {
-  const ativo = abasBotoes.querySelector('button.ativo');
-  if (ativo) {
-    indicador.style.width = ativo.offsetWidth + 'px';
-    indicador.style.left = ativo.offsetLeft + 'px';
-  }
-});
-
 /* ================= FORMULÁRIO -> WHATSAPP ================= */
 /* ⚠️ TROQUE SEUNUMERO PELO SEU NÚMERO: 55 + DDD + número (ex.: 5511999999999) */
 document.getElementById('formOrcamento').onsubmit = e => {
@@ -192,7 +267,7 @@ document.getElementById('formOrcamento').onsubmit = e => {
 
   const msg =
     `Olá! Sou ${nome}.\n` +
-    `Gostaria de um orçamento para: ${modelo}.\n` +
+    `Gostaria de agendar um horário para: ${modelo}.\n` +
     `Cabelo: ${cabelo || '-'}.\n` +
     `Material: ${material || '-'}.`;
 
@@ -225,4 +300,4 @@ onScroll();
 const menu = document.getElementById('menu');
 const toggle = document.getElementById('menuToggle');
 toggle.onclick = () => menu.classList.toggle('aberto');
-linksMenu.forEach(a => a.onclick = () => menu.classList.remove('aberto'));]
+linksMenu.forEach(a => a.onclick = () => menu.classList.remove('aberto'));

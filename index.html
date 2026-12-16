@@ -4,31 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entre Fios — Tranças, cuidado e identidade</title>
-<meta name="description" content="Entre Fios — catálogo e portfólio de tranças e penteados. Tranças, cuidado e identidade.">
+<meta name="description" content="Entre Fios — tranças, penteados e cuidado. Beleza que se entrelaça com a sua identidade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Paleta base da marca */
+  /* Paleta Oficial da Marca */
   --bege:#F6F0E6;
   --marrom:#765746;
   --terracota:#B87559;
   --oliva:#73775A;
   --areia:#E8DCCB;
 
-  /* Tons editoriais derivados (para contraste e profundidade) */
+  /* Tons de apoio para profundidade e leitura */
   --terracota-escuro:#8E4F37;
-  --terracota-vivo:#C96A46;
   --creme:#FBF6EE;
   --carvao:#3B2820;
-  --linha:rgba(118,87,70,.16);
+  --linha:rgba(118,87,70,.15);
 
-  --radius:26px;
+  --radius:24px;
   --radius-sm:16px;
-  --shadow:0 18px 50px rgba(59,40,32,.12);
-  --shadow-soft:0 8px 24px rgba(59,40,32,.08);
-  --ease:.4s cubic-bezier(.2,.7,.2,1);
+  --shadow:0 18px 50px rgba(59,40,32,.10);
+  --shadow-soft:0 8px 24px rgba(59,40,32,.06);
+  --ease:.35s cubic-bezier(.2,.7,.2,1);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
@@ -41,10 +40,10 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-h1,h2,h3,.serif{
+h1,h2,h3,h4,.serif{
   font-family:'Cormorant Garamond',Georgia,serif;
   font-weight:600;
-  line-height:1.05;
+  line-height:1.08;
   letter-spacing:-.01em;
 }
 a{color:inherit;text-decoration:none}
@@ -62,7 +61,7 @@ button{font-family:inherit}
 /* ===== HEADER ===== */
 header{
   position:sticky;top:0;z-index:100;
-  background:rgba(251,246,238,.88);
+  background:rgba(251,246,238,.9);
   backdrop-filter:blur(14px) saturate(150%);
   border-bottom:1px solid var(--linha);
   transition:var(--ease);
@@ -80,7 +79,7 @@ nav{
 .logo svg{width:26px;height:26px;color:var(--terracota)}
 .logo em{font-style:normal;color:var(--terracota)}
 
-.menu{display:flex;gap:24px;font-size:.85rem;font-weight:500}
+.menu{display:flex;gap:22px;font-size:.85rem;font-weight:500}
 .menu a{position:relative;padding:6px 0;transition:color var(--ease)}
 .menu a::after{
   content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
@@ -94,28 +93,27 @@ nav{
   color:var(--carvao);cursor:pointer;
 }
 
-/* ===== HERO EDITORIAL ===== */
+/* ===== HERO ===== */
 .hero{
   position:relative;
   background:var(--terracota-escuro);
   color:var(--creme);
   overflow:hidden;
-  padding:0;
 }
 .hero-grid{
   max-width:1200px;margin:auto;
   display:grid;grid-template-columns:1.05fr .95fr;
-  min-height:min(88vh,760px);
+  min-height:min(86vh,740px);
 }
 .hero-texto{
-  padding:96px 24px 88px 48px;
+  padding:86px 24px 80px 48px;
   display:flex;flex-direction:column;justify-content:center;
   position:relative;z-index:2;
 }
 .hero-simbolo{
   width:52px;height:52px;border-radius:50%;
   border:1.5px solid rgba(251,246,238,.45);
-  display:grid;place-items:center;margin-bottom:26px;
+  display:grid;place-items:center;margin-bottom:24px;
   color:var(--creme);
 }
 .hero-simbolo svg{width:24px;height:24px}
@@ -124,14 +122,17 @@ nav{
   font-weight:600;color:var(--areia);margin-bottom:14px;
 }
 .hero h1{
-  font-size:clamp(3.2rem,7vw,5.6rem);
-  line-height:.94;margin-bottom:14px;
+  font-size:clamp(2.8rem,6.5vw,5rem);
+  line-height:.96;margin-bottom:16px;
 }
 .hero h1 span{color:var(--areia);font-style:italic}
-.hero .slogan{
-  font-family:'Cormorant Garamond',serif;font-style:italic;
-  font-size:clamp(1.2rem,2.2vw,1.55rem);
-  color:var(--areia);margin-bottom:34px;max-width:30ch;
+.hero .destaque{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.25rem,2.2vw,1.65rem);
+  color:var(--areia);margin-bottom:16px;font-style:italic;
+}
+.hero p.lead{
+  color:rgba(251,246,238,.85);max-width:46ch;margin-bottom:32px;font-size:.96rem;
 }
 .hero-acoes{display:flex;gap:12px;flex-wrap:wrap}
 
@@ -167,51 +168,36 @@ nav{
   border:1.5px solid rgba(251,246,238,.55);box-shadow:none;
 }
 .btn.outline:hover{background:rgba(251,246,238,.12);border-color:var(--creme)}
-.btn.small{padding:10px 20px;font-size:.82rem}
 
 /* ===== SEÇÕES ===== */
-section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
-.bloco-topo{max-width:760px;margin-bottom:48px}
+section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
+.bloco-topo{max-width:760px;margin-bottom:46px}
 .bloco-topo .eyebrow{color:var(--terracota)}
 .titulo{
-  font-size:clamp(2.2rem,4.6vw,3.4rem);
-  margin-bottom:14px;color:var(--carvao);
+  font-size:clamp(2.2rem,4.5vw,3.3rem);
+  margin-bottom:12px;color:var(--carvao);
 }
-.lead{color:#5d4537;font-size:1.02rem}
+.lead{color:#5d4537;font-size:1rem}
 .divisor{
   width:52px;height:3px;border-radius:3px;
   background:var(--terracota);margin-top:18px;
 }
 
-/* ===== FAIXA DE ÍCONES (INFO RÁPIDA) ===== */
-.faixa-info{
-  background:var(--areia);
-  border-block:1px solid var(--linha);
-}
-.faixa-info-grid{
-  max-width:1200px;margin:auto;padding:28px 24px;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
-}
-.faixa-item{display:flex;gap:12px;align-items:flex-start}
-.faixa-item .ic{
-  width:38px;height:38px;border-radius:12px;flex:0 0 38px;
-  background:var(--creme);color:var(--terracota);
-  display:grid;place-items:center;border:1px solid var(--linha);
-}
-.faixa-item h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.86rem;font-weight:700;margin-bottom:2px}
-.faixa-item p{font-size:.78rem;color:#6b5344}
-
 /* ===== SOBRE ===== */
 .sobre-grid{
   display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
 }
-.sobre-cards{display:grid;gap:14px;margin-top:28px}
+.sobre-texto p{margin-bottom:16px;color:#5d4537;font-size:.96rem}
+.sobre-texto .assinatura{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:1.35rem;color:var(--terracota);margin-top:20px;
+}
+.sobre-cards{display:grid;gap:14px;margin-top:26px}
 .mini-card{
   display:flex;gap:14px;align-items:flex-start;
   background:var(--creme);border:1px solid var(--linha);
   border-radius:18px;padding:18px 20px;
-  box-shadow:var(--shadow-soft);
-  transition:var(--ease);
+  box-shadow:var(--shadow-soft);transition:var(--ease);
 }
 .mini-card:hover{transform:translateY(-3px);border-color:rgba(184,117,89,.4)}
 .mini-card .ic{
@@ -232,8 +218,7 @@ section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
   background:rgba(251,246,238,.94);color:var(--carvao);
   padding:12px 18px;border-radius:16px;
   font-family:'Cormorant Garamond',serif;font-size:1.1rem;
-  box-shadow:0 10px 24px rgba(0,0,0,.16);
-  backdrop-filter:blur(6px);
+  box-shadow:0 10px 24px rgba(0,0,0,.16);backdrop-filter:blur(6px);
 }
 .sobre-visual .selo small{
   display:block;font-family:'Plus Jakarta Sans',sans-serif;
@@ -241,41 +226,52 @@ section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
   color:var(--terracota);font-weight:700;
 }
 
-/* ===== DIVISÕES & TIPOS (CARDS) ===== */
-.grid-cards{
-  display:grid;gap:18px;
-  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+/* ===== SERVIÇOS (CARDS DETALHADOS) ===== */
+.servicos-grid{
+  display:grid;gap:20px;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
 }
-.card{
+.servico-card{
   position:relative;background:var(--creme);
-  border-radius:var(--radius-sm);padding:26px 24px;
+  border-radius:var(--radius-sm);padding:26px;
   border:1px solid var(--linha);
   box-shadow:0 4px 14px rgba(59,40,32,.04);
-  transition:var(--ease);overflow:hidden;
+  transition:var(--ease);display:flex;flex-direction:column;
+  overflow:hidden;
 }
-.card::before{
+.servico-card::before{
   content:"";position:absolute;left:0;top:0;width:100%;height:4px;
   background:linear-gradient(90deg,var(--terracota),var(--oliva));
   transform:scaleX(0);transform-origin:left;transition:transform var(--ease);
 }
-.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(184,117,89,.35)}
-.card:hover::before{transform:scaleX(1)}
-.card .icone{
+.servico-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(184,117,89,.35)}
+.servico-card:hover::before{transform:scaleX(1)}
+.servico-card .icone{
   width:44px;height:44px;border-radius:14px;
   background:var(--areia);color:var(--terracota);
-  display:grid;place-items:center;font-size:1.1rem;margin-bottom:16px;
+  display:grid;place-items:center;font-size:1.15rem;margin-bottom:16px;
 }
-.card h3{font-size:1.35rem;margin-bottom:6px;color:var(--carvao)}
-.card p{font-size:.88rem;color:#6b5344}
+.servico-card h3{font-size:1.5rem;margin-bottom:8px;color:var(--carvao)}
+.servico-card p{font-size:.9rem;color:#5d4537;margin-bottom:12px}
+.servico-card .indicacao{
+  font-size:.82rem;color:var(--marrom);
+  background:rgba(232,220,203,.5);
+  padding:8px 12px;border-radius:10px;margin-bottom:16px;
+}
+.servico-card .valor{
+  margin-top:auto;font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-weight:700;color:var(--terracota);
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:12px;border-top:1px solid var(--linha);
+}
 
-/* ===== GALERIA / PORTFÓLIO ===== */
-.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+/* ===== PORTFÓLIO ===== */
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
 .filtro{
-  padding:9px 20px;border-radius:999px;
+  padding:8px 18px;border-radius:999px;
   border:1.4px solid rgba(118,87,70,.3);
   background:transparent;color:var(--marrom);
-  cursor:pointer;font-size:.82rem;font-weight:600;
-  transition:var(--ease);
+  cursor:pointer;font-size:.82rem;font-weight:600;transition:var(--ease);
 }
 .filtro:hover{border-color:var(--terracota);color:var(--terracota)}
 .filtro.ativo{background:var(--carvao);border-color:var(--carvao);color:var(--creme)}
@@ -306,11 +302,28 @@ section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
 }
 .foto:hover .ver{opacity:1}
 
-/* ===== CATÁLOGO DE SERVIÇOS + VALORES ===== */
-.catalogo-grid{
-  display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start;
+/* ===== NOSSO CUIDADO ===== */
+.cuidado-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
 }
-.painel-tabela{
+.lista-cuidado{
+  list-style:none;display:grid;gap:14px;margin-top:20px;
+}
+.lista-cuidado li{
+  display:flex;gap:14px;align-items:flex-start;
+  background:var(--creme);border:1px solid var(--linha);
+  padding:16px 18px;border-radius:16px;font-size:.92rem;
+  box-shadow:var(--shadow-soft);
+}
+.lista-cuidado li::before{
+  content:"✦";color:var(--terracota);font-size:1.1rem;line-height:1;
+}
+
+/* ===== VALORES ===== */
+.valores-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start;
+}
+.tabela-wrap{
   background:var(--creme);border-radius:var(--radius);
   border:1px solid var(--linha);overflow:hidden;box-shadow:var(--shadow-soft);
 }
@@ -325,63 +338,43 @@ section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
 .tabela-servicos tbody tr{transition:background var(--ease)}
 .tabela-servicos tbody tr:hover{background:rgba(232,220,203,.4)}
 
-.bloco-destaque{
+.valores-destaque{
   background:var(--terracota-escuro);color:var(--creme);
   border-radius:var(--radius);padding:34px;
   box-shadow:var(--shadow);position:relative;overflow:hidden;
 }
-.bloco-destaque h3{font-size:1.9rem;margin-bottom:10px}
-.bloco-destaque p{font-size:.9rem;opacity:.9;margin-bottom:18px}
-.bloco-destaque .fatores{display:grid;gap:8px;margin-bottom:22px}
-.bloco-destaque .fatores li{
-  list-style:none;font-size:.86rem;display:flex;gap:10px;align-items:flex-start;
-}
-.bloco-destaque .fatores li::before{
-  content:"";flex:0 0 7px;height:7px;border-radius:50%;
-  background:var(--areia);margin-top:7px;
-}
-.bloco-destaque::after{
+.valores-destaque h3{font-size:1.8rem;margin-bottom:10px}
+.valores-destaque p{font-size:.9rem;opacity:.92;margin-bottom:16px}
+.valores-destaque::after{
   content:"";position:absolute;right:-60px;bottom:-60px;
   width:200px;height:200px;border-radius:50%;
-  border:28px solid rgba(246,240,230,.08);
-  pointer-events:none;
+  border:28px solid rgba(246,240,230,.08);pointer-events:none;
 }
 
-/* ===== ABAS CUIDADOS ===== */
-.abas{
-  border-radius:var(--radius);overflow:hidden;
-  border:1px solid var(--linha);background:var(--creme);
-  box-shadow:var(--shadow-soft);
+/* ===== DÚVIDAS (FAQ) ===== */
+.faq{display:grid;gap:12px;max-width:860px;margin:auto}
+.faq-item{
+  background:var(--creme);border:1px solid var(--linha);
+  border-radius:16px;overflow:hidden;transition:var(--ease);
 }
-.abas-botoes{display:flex;background:var(--areia);position:relative}
-.abas-botoes button{
-  flex:1;padding:18px 10px;background:none;border:none;cursor:pointer;
-  font-family:'Cormorant Garamond',serif;font-size:1.18rem;color:var(--marrom);
-  transition:color var(--ease);position:relative;z-index:1;
+.faq-item.aberto{border-color:rgba(184,117,89,.45);box-shadow:var(--shadow-soft)}
+.faq-item button{
+  width:100%;text-align:left;padding:18px 22px;
+  background:none;border:none;cursor:pointer;
+  font-family:'Cormorant Garamond',serif;font-size:1.22rem;
+  color:var(--carvao);display:flex;justify-content:space-between;align-items:center;
 }
-.abas-botoes button.ativo{color:var(--terracota);font-weight:700}
-.abas-indicador{
-  position:absolute;bottom:0;height:3px;background:var(--terracota);
-  border-radius:3px;transition:left var(--ease),width var(--ease);
+.faq-item .resposta{
+  max-height:0;overflow:hidden;transition:max-height .35s ease;
+  padding:0 22px;font-size:.92rem;color:#5d4537;
 }
-.abas-conteudo{padding:30px 32px}
-.painel{display:none;animation:aparecer .4s ease}
-.painel.ativo{display:block}
-@keyframes aparecer{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.painel ul{list-style:none;display:grid;gap:12px}
-.painel li{display:flex;gap:12px;align-items:flex-start;font-size:.94rem}
-.painel li::before{
-  content:"";flex:0 0 8px;height:8px;border-radius:50%;
-  background:var(--terracota);margin-top:8px;
-}
+.faq-item.aberto .resposta{max-height:260px;padding-bottom:20px}
 
-/* ===== CONTATO / ORÇAMENTO ===== */
+/* ===== CONTATO ===== */
 .contato-grid{
   display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
 }
-.contato-info h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin-bottom:14px}
-.contato-info p{color:#5d4537;margin-bottom:24px}
-.contato-lista{display:grid;gap:12px}
+.contato-lista{display:grid;gap:12px;margin-top:24px}
 .contato-lista a,.contato-lista div{
   display:flex;gap:12px;align-items:center;
   background:var(--creme);border:1px solid var(--linha);
@@ -395,28 +388,15 @@ section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
   display:grid;place-items:center;
 }
 
-.form-wrap{
-  background:var(--creme);border-radius:var(--radius);
-  padding:32px;border:1px solid var(--linha);
-  box-shadow:var(--shadow);display:grid;gap:16px;
+/* ===== FAIXA FINAL DE CHAMADA ===== */
+.cta-final{
+  background:var(--carvao);color:var(--creme);
+  text-align:center;padding:80px 24px;position:relative;overflow:hidden;
 }
-.campo{display:grid;gap:6px}
-.campo label{font-size:.82rem;font-weight:700;color:var(--carvao)}
-.campo input,.campo select,.campo textarea{
-  width:100%;padding:13px 16px;border-radius:14px;
-  border:1.4px solid rgba(118,87,70,.2);
-  background:var(--bege);color:var(--carvao);
-  font-family:inherit;font-size:.94rem;
-  transition:border-color var(--ease),box-shadow var(--ease);
-}
-.campo input:focus,.campo select:focus,.campo textarea:focus{
-  outline:none;border-color:var(--terracota);
-  box-shadow:0 0 0 4px rgba(184,117,89,.15);
-}
-.campo textarea{min-height:84px;resize:vertical}
-.form-wrap .btn{width:100%}
+.cta-final h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:12px}
+.cta-final p{max-width:54ch;margin:0 auto 28px;opacity:.85;font-size:.96rem}
 
-/* ===== MODAL / LIGHTBOX ===== */
+/* ===== MODAL ===== */
 .modal{
   position:fixed;inset:0;z-index:200;
   background:rgba(59,40,32,.9);backdrop-filter:blur(8px);
@@ -467,23 +447,15 @@ section.bloco{max-width:1200px;margin:auto;padding:96px 24px}
 
 /* ===== FOOTER ===== */
 footer{
-  background:var(--carvao);color:var(--bege);
-  padding:64px 24px 40px;text-align:center;
-  position:relative;overflow:hidden;
+  background:var(--marrom);color:var(--bege);
+  padding:52px 24px 36px;text-align:center;
 }
-footer .logo{justify-content:center;color:var(--creme);font-size:1.9rem;margin-bottom:10px}
-footer p{opacity:.78;font-size:.88rem;margin-top:4px}
-footer .fim{
-  margin-top:26px;font-size:.72rem;letter-spacing:.16em;
-  text-transform:uppercase;opacity:.55;
-}
-footer .fios-deco{
-  position:absolute;left:0;right:0;bottom:-10px;height:90px;
-  opacity:.14;pointer-events:none;
-}
+footer .logo{justify-content:center;color:var(--bege);font-size:1.8rem;margin-bottom:8px}
+footer p{opacity:.85;font-size:.88rem;margin-top:4px}
+footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
 
 /* ===== REVEAL ===== */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.visivel{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
   .reveal{opacity:1;transform:none;transition:none}
@@ -491,10 +463,9 @@ footer .fios-deco{
 
 /* ===== RESPONSIVO ===== */
 @media(max-width:960px){
-  .hero-grid,.sobre-grid,.catalogo-grid,.contato-grid{grid-template-columns:1fr}
-  .hero-texto{padding:76px 24px 56px}
-  .hero-visual{min-height:300px}
-  .faixa-info-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-grid,.sobre-grid,.cuidado-grid,.valores-grid,.contato-grid{grid-template-columns:1fr}
+  .hero-texto{padding:72px 24px 54px}
+  .hero-visual{min-height:280px}
 }
 @media(max-width:820px){
   .menu{
@@ -508,16 +479,11 @@ footer .fios-deco{
   .menu a{padding:14px 24px;border-bottom:1px solid var(--linha)}
   .menu a::after{display:none}
   .menu-toggle{display:block}
-  section.bloco{padding:68px 20px}
-  .abas-botoes button{font-size:1rem;padding:14px 6px}
-  .abas-conteudo{padding:22px}
+  section.bloco{padding:64px 20px}
   .modal-caixa{grid-template-columns:1fr}
   .modal-caixa img{min-height:220px;max-height:40vh}
   .modal-info{padding:24px}
   .modal-seta{display:none}
-}
-@media(max-width:520px){
-  .faixa-info-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -525,10 +491,10 @@ footer .fios-deco{
 
 <div id="progresso"></div>
 
-<!-- ===== HEADER ===== -->
+<!-- ===== HEADER (Ordem estratégica recomendada) ===== -->
 <header id="header">
   <nav>
-    <a href="#topo" class="logo">
+    <a href="#inicio" class="logo">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
         <path d="M4 4c6 4 10 12 16 16M20 4C14 8 10 16 4 20M8 3c4 4 8 14 8 18"/>
       </svg>
@@ -536,19 +502,20 @@ footer .fios-deco{
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
     <div class="menu" id="menu">
+      <a href="#inicio">Início</a>
       <a href="#sobre">Sobre</a>
-      <a href="#divisoes">Divisões</a>
-      <a href="#tipos">Tranças</a>
-      <a href="#trabalhos">Portfólio</a>
       <a href="#servicos">Serviços</a>
+      <a href="#portfolio">Portfólio</a>
       <a href="#cuidados">Cuidados</a>
+      <a href="#valores">Valores</a>
+      <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
     </div>
   </nav>
 </header>
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="topo">
+<!-- 1. INÍCIO / HERO -->
+<section class="hero" id="inicio">
   <div class="hero-grid">
     <div class="hero-texto">
       <div class="hero-simbolo">
@@ -556,67 +523,75 @@ footer .fios-deco{
           <path d="M4 4c6 4 10 12 16 16M20 4C14 8 10 16 4 20"/>
         </svg>
       </div>
-      <div class="eyebrow">Portfólio & Catálogo</div>
-      <h1>Entre <span>Fios</span></h1>
-      <p class="slogan">Tranças, cuidado e identidade — feitas fio a fio, para valorizar a sua beleza natural.</p>
+      <div class="eyebrow">Entre Fios · Tranças, cuidado e identidade</div>
+      <h1>Beleza que se <span>entrelaça</span></h1>
+      <p class="destaque">com a sua identidade.</p>
+      <p class="lead">
+        Na Entre Fios, cada trança é feita com cuidado, dedicação e atenção aos detalhes.
+        Acreditamos que os cabelos são uma forma de expressão, personalidade e identidade.
+      </p>
       <div class="hero-acoes">
-        <a class="btn" href="#contato">Solicitar orçamento</a>
-        <a class="btn outline" href="#trabalhos">Ver portfólio</a>
+        <a class="btn" href="#contato">Agendar meu horário</a>
+        <a class="btn outline" href="#servicos">Conhecer os serviços</a>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true"></div>
   </div>
 </section>
 
-<!-- ===== FAIXA DE INFO ===== -->
-<div class="faixa-info">
-  <div class="faixa-info-grid">
-    <div class="faixa-item">
-      <div class="ic">✿</div>
-      <div><h4>Atendimento cuidadoso</h4><p>Conversa e avaliação antes de cada penteado.</p></div>
-    </div>
-    <div class="faixa-item">
-      <div class="ic">✦</div>
-      <div><h4>Estilo natural</h4><p>Divisões, tranças e acabamentos personalizados.</p></div>
-    </div>
-    <div class="faixa-item">
-      <div class="ic">❋</div>
-      <div><h4>Orçamento na hora</h4><p>Envie sua referência pelo WhatsApp.</p></div>
-    </div>
-    <div class="faixa-item">
-      <div class="ic">✧</div>
-      <div><h4>Sem complicação</h4><p>Catálogo direto, sem login e sem cadastro.</p></div>
-    </div>
-  </div>
-</div>
-
-<!-- ===== SOBRE ===== -->
+<!-- 2. SOBRE -->
 <section class="bloco" id="sobre">
+  <div class="bloco-topo reveal">
+    <div class="eyebrow">01. Sobre a Entre Fios</div>
+    <h2 class="titulo">Mais do que tranças, uma forma de expressão.</h2>
+    <div class="divisor"></div>
+  </div>
+
   <div class="sobre-grid">
-    <div class="reveal">
-      <div class="eyebrow">Sobre</div>
-      <h2 class="titulo">Um trabalho feito fio a fio.</h2>
-      <p class="lead">
-        A Entre Fios nasceu do interesse pela beleza, pela criatividade e pelas diferentes
-        possibilidades que as tranças oferecem. Cada penteado é uma forma de expressão,
-        identidade e valorização da beleza natural.
+    <div class="sobre-texto reveal">
+      <p>
+        A Entre Fios nasceu da vontade de transformar o cuidado com os cabelos em uma
+        experiência de criatividade, autoestima e expressão pessoal.
       </p>
-      <div class="divisor"></div>
+      <p>
+        Nosso trabalho é inspirado na beleza das tranças, na versatilidade dos penteados
+        e na riqueza de possibilidades que cada cabelo oferece.
+      </p>
+      <p>
+        Cada atendimento é realizado com dedicação, buscando respeitar as características,
+        preferências e necessidades de cada cliente.
+      </p>
+      <p>
+        Acreditamos que não existe uma única maneira de expressar a beleza. Existem diferentes
+        estilos, histórias e personalidades — e cada detalhe pode fazer parte disso.
+      </p>
+      <p class="assinatura">Entre Fios: tranças, cuidado e identidade.</p>
+
       <div class="sobre-cards">
         <div class="mini-card">
           <div class="ic">✿</div>
-          <div><h4>Formação</h4><p>Curso online de Trancista — [instituição].</p></div>
+          <div>
+            <h4>Apresentação</h4>
+            <p>Meu nome é [SEU NOME] e sou a pessoa por trás da Entre Fios. Concluí formação online na área de tranças e sigo em constante aperfeiçoamento.</p>
+          </div>
         </div>
         <div class="mini-card">
           <div class="ic">✦</div>
-          <div><h4>Atendimento</h4><p>WhatsApp e ligação, com horário combinado.</p></div>
+          <div>
+            <h4>Compromisso</h4>
+            <p>Atendimento cuidadoso, responsável e atencioso, valorizando cada etapa do processo.</p>
+          </div>
         </div>
         <div class="mini-card">
           <div class="ic">❋</div>
-          <div><h4>Estilo</h4><p>Natural, artesanal e acolhedor.</p></div>
+          <div>
+            <h4>Em construção</h4>
+            <p>Cada atendimento representa uma oportunidade de aprimoramento, troca e crescimento.</p>
+          </div>
         </div>
       </div>
     </div>
+
     <div class="sobre-visual reveal">
       <img src="fotos/trabalho02.jpg" alt="Trança tiara com cabelo cacheado"
            onerror="this.src='https://placehold.co/700x800/E8DCCB/765746?text=Entre+Fios'">
@@ -628,113 +603,138 @@ footer .fios-deco{
   </div>
 </section>
 
-<!-- ===== DIVISÕES ===== -->
-<section class="bloco" id="divisoes">
+<!-- 3. SERVIÇOS -->
+<section class="bloco" id="servicos">
   <div class="bloco-topo reveal">
-    <div class="eyebrow">Conhecendo as divisões</div>
-    <h2 class="titulo">As divisões também fazem parte do penteado.</h2>
-    <p class="lead">Cada tipo de divisão cria um efeito visual diferente — veja as possibilidades.</p>
+    <div class="eyebrow">03. Serviços</div>
+    <h2 class="titulo">Encontre o estilo que combina com você.</h2>
+    <p class="lead">
+      Tranças e penteados versáteis para diferentes ocasiões, estilos e preferências.
+      Conheça algumas das opções disponíveis na Entre Fios.
+    </p>
     <div class="divisor"></div>
   </div>
-  <div class="grid-cards" id="gridDivisoes"></div>
+  <div class="servicos-grid" id="gridServicos"></div>
 </section>
 
-<!-- ===== TIPOS DE TRANÇAS ===== -->
-<section class="bloco" id="tipos">
+<!-- 4. PORTFÓLIO -->
+<section class="bloco" id="portfolio">
   <div class="bloco-topo reveal">
-    <div class="eyebrow">Tipos de tranças</div>
-    <h2 class="titulo">Conheça algumas técnicas.</h2>
-    <p class="lead">Técnicas com características próprias, acabamentos e aplicações diferentes.</p>
-    <div class="divisor"></div>
-  </div>
-  <div class="grid-cards" id="gridTipos"></div>
-</section>
-
-<!-- ===== PORTFÓLIO ===== -->
-<section class="bloco" id="trabalhos">
-  <div class="bloco-topo reveal">
-    <div class="eyebrow">Portfólio</div>
-    <h2 class="titulo">Um pouco da minha prática.</h2>
-    <p class="lead">Trabalhos realizados — toque em uma foto para ampliar e ver os detalhes.</p>
+    <div class="eyebrow">04. Portfólio</div>
+    <h2 class="titulo">Trabalhos realizados.</h2>
+    <p class="lead">
+      Cada trabalho representa uma etapa do meu desenvolvimento e da construção da Entre Fios.
+      Toque em uma foto para ampliar e ver os detalhes.
+    </p>
     <div class="divisor"></div>
   </div>
   <div class="filtros" id="filtros"></div>
   <div class="galeria" id="galeria"></div>
 </section>
 
-<!-- ===== SERVIÇOS + VALORES ===== -->
-<section class="bloco" id="servicos">
+<!-- 5. NOSSO CUIDADO -->
+<section class="bloco" id="cuidados">
   <div class="bloco-topo reveal">
-    <div class="eyebrow">Catálogo & Valores</div>
-    <h2 class="titulo">Conheça os serviços disponíveis.</h2>
-    <p class="lead">Valores a partir de — confirmados após avaliação do modelo e do cabelo.</p>
+    <div class="eyebrow">05. Nosso cuidado</div>
+    <h2 class="titulo">Cada detalhe importa.</h2>
+    <p class="lead">
+      Um bom penteado começa muito antes da finalização. Buscamos manter atenção aos detalhes
+      durante todo o atendimento, desde a escolha do modelo até o acabamento.
+    </p>
     <div class="divisor"></div>
   </div>
-  <div class="catalogo-grid">
-    <div class="painel-tabela reveal">
+
+  <div class="cuidado-grid">
+    <div class="reveal">
+      <h3 style="font-size:1.7rem;margin-bottom:12px">Cuidados após o atendimento</h3>
+      <p class="lead">
+        Alguns cuidados ajudam a preservar a aparência do penteado e a manter os cabelos
+        confortáveis durante o período de uso.
+      </p>
+      <ul class="lista-cuidado" id="listaCuidadoPos"></ul>
+    </div>
+    <div class="reveal">
+      <h3 style="font-size:1.7rem;margin-bottom:12px">Durante o atendimento</h3>
+      <ul class="lista-cuidado" id="listaCuidadoAtendimento"></ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. VALORES -->
+<section class="bloco" id="valores">
+  <div class="bloco-topo reveal">
+    <div class="eyebrow">07. Valores</div>
+    <h2 class="titulo">Serviços e valores.</h2>
+    <p class="lead">
+      Os valores variam de acordo com o modelo escolhido, o comprimento e o volume dos cabelos,
+      a quantidade de divisões e o tempo necessário. Os preços abaixo são valores iniciais.
+    </p>
+    <div class="divisor"></div>
+  </div>
+
+  <div class="valores-grid">
+    <div class="tabela-wrap reveal">
       <table class="tabela-servicos">
-        <thead><tr><th>Serviço</th><th>A partir de</th></tr></thead>
+        <thead>
+          <tr><th>Serviço</th><th>A partir de</th></tr>
+        </thead>
         <tbody>
-          <tr><td>Nagô simples no topo</td><td>R$ ______</td></tr>
-          <tr><td>Tranças laterais</td><td>R$ ______</td></tr>
-          <tr><td>Boxeadora</td><td>R$ ______</td></tr>
-          <tr><td>Trança tiara</td><td>R$ ______</td></tr>
-          <tr><td>Twist</td><td>R$ ______</td></tr>
-          <tr><td>Tranças com pontas cacheadas</td><td>R$ ______</td></tr>
-          <tr><td>Outros modelos</td><td>Sob consulta</td></tr>
+          <tr><td>Nagô</td><td>R$ [VALOR]</td></tr>
+          <tr><td>Tranças boxeadoras</td><td>R$ [VALOR]</td></tr>
+          <tr><td>Tranças laterais</td><td>R$ [VALOR]</td></tr>
+          <tr><td>Twist</td><td>R$ [VALOR]</td></tr>
+          <tr><td>Trança tiara</td><td>R$ [VALOR]</td></tr>
+          <tr><td>Tranças com pontas cacheadas</td><td>R$ [VALOR]</td></tr>
+          <tr><td>Penteados e finalizações</td><td>R$ [VALOR]</td></tr>
         </tbody>
       </table>
     </div>
-    <div class="bloco-destaque reveal">
-      <h3>O orçamento é personalizado.</h3>
-      <p>Os principais fatores considerados são:</p>
-      <ul class="fatores">
-        <li>Comprimento e volume do cabelo</li>
-        <li>Quantidade de divisões</li>
-        <li>Complexidade do desenho</li>
-        <li>Quantidade e tamanho das tranças</li>
-        <li>Materiais utilizados</li>
-        <li>Tempo de execução</li>
-      </ul>
+
+    <div class="valores-destaque reveal">
+      <h3>Orçamento personalizado</h3>
+      <p>
+        Para receber um orçamento mais preciso, entre em contato e informe qual estilo deseja realizar.
+        O orçamento final será informado antes da confirmação do agendamento.
+      </p>
       <a class="btn" href="#contato">Solicitar orçamento</a>
     </div>
   </div>
 </section>
 
-<!-- ===== CUIDADOS ===== -->
-<section class="bloco" id="cuidados">
-  <div class="bloco-topo reveal">
-    <div class="eyebrow">Cuidados e orientações</div>
-    <h2 class="titulo">Uma boa experiência começa com informação.</h2>
-    <p class="lead">Veja o que fazer antes, durante e depois do atendimento.</p>
-    <div class="divisor"></div>
+<!-- 7. DÚVIDAS FREQUENTES -->
+<section class="bloco" id="duvidas">
+  <div class="bloco-topo reveal" style="text-align:center;margin-left:auto;margin-right:auto">
+    <div class="eyebrow">09. Perguntas frequentes</div>
+    <h2 class="titulo">Dúvidas frequentes.</h2>
+    <div class="divisor" style="margin-left:auto;margin-right:auto"></div>
   </div>
-  <div class="abas reveal" id="abas">
-    <div class="abas-botoes" id="abasBotoes"></div>
-    <div class="abas-conteudo" id="abasConteudo"></div>
-  </div>
+  <div class="faq" id="faq"></div>
 </section>
 
-<!-- ===== CONTATO ===== -->
+<!-- 8. CONTATO / AGENDAMENTO -->
 <section class="bloco" id="contato">
   <div class="contato-grid">
     <div class="contato-info reveal">
-      <div class="eyebrow">Agendamentos</div>
-      <h2 class="titulo">Vamos conversar sobre seu próximo penteado?</h2>
-      <p>Envie sua referência e solicite um orçamento. Cada atendimento é conversado previamente para que o modelo, os materiais e o orçamento sejam definidos.</p>
+      <div class="eyebrow">08. Agendamento</div>
+      <h2 class="titulo">Vamos escolher seu próximo penteado?</h2>
+      <p class="lead">
+        Gostou de algum modelo ou tem uma ideia diferente em mente? Entre em contato para conversar
+        sobre o penteado desejado, consultar valores e verificar a disponibilidade de horários.
+      </p>
       <div class="contato-lista">
         <a href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener">
-          <span class="ic">✆</span> WhatsApp — [inserir número]
+          <span class="ic">✆</span> Agendar pelo WhatsApp
         </a>
-        <a href="tel:SEUNUMERO">
-          <span class="ic">☎</span> Ligação — [inserir número]
+        <a href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener">
+          <span class="ic">◷</span> Consultar disponibilidade
         </a>
-        <div><span class="ic">⌖</span> [Inserir cidade/bairro]</div>
-        <div><span class="ic">◷</span> [Inserir horários de atendimento]</div>
+        <div><span class="ic">⌖</span> [CIDADE/BAIRRO]</div>
+        <div><span class="ic">☎</span> Telefone: [SEU NÚMERO, SE DIFERENTE]</div>
+        <div><span class="ic">✦</span> Atendimento: [DIAS E HORÁRIOS]</div>
       </div>
     </div>
 
-    <form class="form-wrap reveal" id="formOrcamento">
+    <form class="form-wrap reveal" id="formOrcamento" style="background:var(--creme);border-radius:var(--radius);padding:32px;border:1px solid var(--linha);box-shadow:var(--shadow);display:grid;gap:16px">
       <div class="campo">
         <label for="nome">Seu nome</label>
         <input type="text" id="nome" required placeholder="Como posso te chamar?">
@@ -742,12 +742,13 @@ footer .fios-deco{
       <div class="campo">
         <label for="modelo">Modelo desejado</label>
         <select id="modelo">
-          <option>Nagô simples no topo</option>
+          <option>Nagô</option>
+          <option>Tranças boxeadoras</option>
           <option>Tranças laterais</option>
-          <option>Boxeadora</option>
-          <option>Trança tiara</option>
           <option>Twist</option>
+          <option>Trança tiara</option>
           <option>Tranças com pontas cacheadas</option>
+          <option>Penteados e finalizações</option>
           <option>Outro / sob consulta</option>
         </select>
       </div>
@@ -759,29 +760,35 @@ footer .fios-deco{
         <label for="material">Material (jumbo, cor, comprimento)</label>
         <input type="text" id="material" placeholder="Ex.: jumbo marrom 120g">
       </div>
-      <button class="btn dark" type="submit">Enviar pelo WhatsApp</button>
+      <button class="btn dark" type="submit">Agendar pelo WhatsApp</button>
     </form>
   </div>
 </section>
 
-<!-- ===== FOOTER ===== -->
+<!-- 10. ENCERRAMENTO -->
+<section class="cta-final">
+  <h2>Sua beleza, sua identidade, seu estilo.</h2>
+  <p>
+    Cada fio carrega possibilidades. Cada trança pode contar uma história.
+    Na Entre Fios, acreditamos na beleza dos detalhes, na liberdade de expressão e no cuidado presente em cada criação.
+  </p>
+  <a class="btn" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener">Quero agendar meu horário</a>
+</section>
+
+<!-- 11. RODAPÉ -->
 <footer>
-  <div class="logo">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" style="width:24px;height:24px;color:var(--areia)">
-      <path d="M4 4c6 4 10 12 16 16M20 4C14 8 10 16 4 20"/>
-    </svg>
-    Entre Fios
-  </div>
+  <div class="logo">Entre Fios</div>
   <p>Tranças, cuidado e identidade.</p>
-  <p class="fim">Portfólio & Catálogo de Serviços</p>
+  <p>Atendimento em [CIDADE — ESTADO] · WhatsApp: [NÚMERO]</p>
+  <p class="fim">© [ANO] Entre Fios. Todos os direitos reservados.</p>
 </footer>
 
-<!-- ===== WHATSAPP FLUTUANTE ===== -->
+<!-- WHATSAPP FLUTUANTE -->
 <a class="zap" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
 </a>
 
-<!-- ===== MODAL / LIGHTBOX ===== -->
+<!-- MODAL / LIGHTBOX -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="modal-fechar" id="modalFechar" aria-label="Fechar">✕</button>
   <button class="modal-seta anterior" id="modalAnterior" aria-label="Anterior">‹</button>
@@ -796,7 +803,6 @@ footer .fios-deco{
   </div>
 </div>
 
-<!-- JS separado -->
 <script src="script.js"></script>
 </body>
 </html>
