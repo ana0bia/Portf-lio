@@ -1,14 +1,30 @@
 /* =====================================================================
-   CONFIGURAÇÃO RÁPIDA — altere apenas aqui quando precisar
+   CONFIGURAÇÃO RÁPIDA
    ===================================================================== */
 const CONFIG = {
   telefoneExibicao: "+55 79 9803-8292",
-  telefoneLink:     "557998038292",     // apenas números: 55 + DDD + número
+  telefoneLink:     "557998038292",
   cidade:           "Estância",
   estado:           "Sergipe",
-  bairro:           "Bairro: Jardim Clea",
-  horarios:         "[DIAS E HORÁRIOS]",
+  bairro:           "Jardim Clea",
   ano:              new Date().getFullYear()
+};
+
+/* =====================================================================
+   AGENDA — livre por padrão; a confirmação é feita pelo WhatsApp
+   ---------------------------------------------------------------------
+   antecedenciaMinimaDias: 0 = pode escolher hoje; 1 = a partir de amanhã
+   periodosSugeridos: botões rápidos (Manhã/Tarde/Noite) — cliente também
+                      pode digitar um horário exato
+   datasBloqueadas: opcional — datas específicas sem atendimento
+   ===================================================================== */
+const AGENDA = {
+  antecedenciaMinimaDias: 0,
+  periodosSugeridos: ["Manhã", "Tarde", "Noite"],
+  datasBloqueadas: [
+    // "2025-12-25",
+    // "2026-01-01"
+  ]
 };
 
 /* ================= APLICAR CONFIG NA PÁGINA ================= */
@@ -243,7 +259,7 @@ function renderGaleria(cat = 'Todos'){
 }
 renderGaleria();
 
-/* ================= MODAL / LIGHTBOX ================= */
+/* ================= MODAL GALERIA ================= */
 const modal = document.getElementById('modal');
 let indiceAtual = 0;
 
@@ -284,19 +300,171 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') navegar(1);
 });
 
+/* ================= CALENDÁRIO EMBUTIDO NO FORMULÁRIO ================= */
+const calMesEl       = document.getElementById('calMes');
+const calGridEl      = document.getElementById('calGrid');
+const diaEscolhidoEl = document.getElementById('diaEscolhidoTexto');
+const campoPeriodo   = document.getElementById('campoPeriodo');
+const periodosEl     = document.getElementById('periodos');
+const horaSugerida   = document.getElementById('horaSugerida');
+const horaLivreEl    = document.getElementById('horaLivre');
+const usarHoraBtn    = document.getElementById('usarHoraLivre');
+
+let mesAtual = new Date();
+mesAtual.setDate(1);
+let diaSelecionado = null;      // "AAAA-MM-DD"
+let dataSelecionadaObj = null;
+let periodoSelecionado = null;  // ex.: "Manhã", "14:30"
+
+const MESES = [
+  'Janeiro','Fevereiro','Março','Abril','Maio','Junho',
+  'Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'
+];
+const DIAS_SEMANA = ['D','S','T','Q','Q','S','S'];
+
+function pad2(n){ return String(n).padStart(2,'0'); }
+function dataISO(d){ return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+function hojeSemHora(){
+  const h = new Date();
+  h.setHours(0,0,0,0);
+  return h;
+}
+
+function renderCalendario(){
+  if (!calGridEl) return;
+
+  calMesEl.textContent = `${MESES[mesAtual.getMonth()]} ${mesAtual.getFullYear()}`;
+  calGridEl.innerHTML = '';
+
+  DIAS_SEMANA.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'cal-dow';
+    el.textContent = d;
+    calGridEl.appendChild(el);
+  });
+
+  const ano = mesAtual.getFullYear();
+  const mes = mesAtual.getMonth();
+  const primeiroDiaSemana = new Date(ano, mes, 1).getDay();
+  const diasNoMes = new Date(ano, mes + 1, 0).getDate();
+
+  for (let i = 0; i < primeiroDiaSemana; i++) {
+    const v = document.createElement('div');
+    v.className = 'cal-dia vazio';
+    calGridEl.appendChild(v);
+  }
+
+  const hoje = hojeSemHora();
+  const minimo = new Date(hoje);
+  minimo.setDate(minimo.getDate() + AGENDA.antecedenciaMinimaDias);
+
+  for (let dia = 1; dia <= diasNoMes; dia++) {
+    const data = new Date(ano, mes, dia);
+    const iso = dataISO(data);
+
+    let disponivel = true;
+    if (AGENDA.datasBloqueadas.indexOf(iso) !== -1) disponivel = false;
+    if (data < minimo) disponivel = false;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cal-dia ' + (disponivel ? 'disponivel' : 'indisponivel');
+    btn.textContent = dia;
+
+    if (data.getTime() === hoje.getTime()) btn.classList.add('hoje');
+    if (iso === diaSelecionado) btn.classList.add('selecionado');
+
+    if (disponivel) {
+      btn.onclick = () => selecionarDia(iso, data);
+    } else {
+      btn.disabled = true;
+    }
+
+    calGridEl.appendChild(btn);
+  }
+}
+
+function selecionarDia(iso, dataObj){
+  diaSelecionado = iso;
+  dataSelecionadaObj = dataObj;
+  periodoSelecionado = null;
+
+  renderCalendario();
+
+  const dataFmt = dataObj.toLocaleDateString('pt-BR', {
+    weekday:'long', day:'2-digit', month:'long', year:'numeric'
+  });
+
+  diaEscolhidoEl.classList.add('visivel');
+  diaEscolhidoEl.textContent = 'Dia escolhido: ' + dataFmt;
+
+  campoPeriodo.style.display = 'grid';
+  renderPeriodos();
+}
+
+function renderPeriodos(){
+  periodosEl.innerHTML = '';
+  periodoSelecionado = null;
+
+  AGENDA.periodosSugeridos.forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'periodo';
+    b.textContent = p;
+    b.onclick = () => {
+      periodoSelecionado = p;
+      periodosEl.querySelectorAll('.periodo').forEach(el => {
+        el.classList.toggle('selecionado', el === b);
+      });
+      horaLivreEl.value = '';
+    };
+    periodosEl.appendChild(b);
+  });
+
+  // Sugestão de horário exato livre
+  horaSugerida.textContent = '';
+}
+
+document.getElementById('calAnterior').onclick = () => {
+  mesAtual.setMonth(mesAtual.getMonth() - 1);
+  renderCalendario();
+};
+document.getElementById('calProxima').onclick = () => {
+  mesAtual.setMonth(mesAtual.getMonth() + 1);
+  renderCalendario();
+};
+
+usarHoraBtn.onclick = () => {
+  const val = horaLivreEl.value;
+  if (!val) return;
+  periodoSelecionado = val;
+  periodosEl.querySelectorAll('.periodo').forEach(el => el.classList.remove('selecionado'));
+};
+
 /* ================= FORMULÁRIO -> WHATSAPP ================= */
 document.getElementById('formOrcamento').onsubmit = e => {
   e.preventDefault();
-  const nome     = document.getElementById('nome').value;
-  const modelo   = document.getElementById('modelo').value;
-  const cabelo   = document.getElementById('cabelo').value;
-  const material = document.getElementById('material').value;
 
-  const msg =
-    `Olá! Sou ${nome}.\n` +
-    `Gostaria de agendar um horário para: ${modelo}.\n` +
-    `Cabelo: ${cabelo || '-'}.\n` +
-    `Material: ${material || '-'}.`;
+  const nome     = document.getElementById('nome').value.trim();
+  const modelo   = document.getElementById('modelo').value;
+  const cabelo   = document.getElementById('cabelo').value.trim();
+  const material = document.getElementById('material').value.trim();
+
+  let dataTexto = '';
+  if (diaSelecionado && dataSelecionadaObj) {
+    dataTexto = dataSelecionadaObj.toLocaleDateString('pt-BR', {
+      weekday:'long', day:'2-digit', month:'long', year:'numeric'
+    });
+  }
+
+  let msg = `Olá! Sou ${nome}.\n`;
+  msg += `Gostaria de agendar um horário para: ${modelo}.\n`;
+  if (dataTexto) msg += `Dia de preferência: ${dataTexto}.\n`;
+  if (periodoSelecionado) msg += `Período/horário: ${periodoSelecionado}.\n`;
+  else if (horaLivreEl && horaLivreEl.value) msg += `Período/horário: ${horaLivreEl.value}.\n`;
+  msg += `Cabelo: ${cabelo || '-'}.\n`;
+  msg += `Material: ${material || '-'}.\n`;
+  msg += `Pode confirmar a disponibilidade?`;
 
   window.open(
     `https://wa.me/${CONFIG.telefoneLink}?text=${encodeURIComponent(msg)}`,
@@ -332,5 +500,6 @@ const toggle = document.getElementById('menuToggle');
 toggle.onclick = () => menu.classList.toggle('aberto');
 linksMenu.forEach(a => a.onclick = () => menu.classList.remove('aberto'));
 
-/* ================= REVEAL INICIAL ================= */
+/* ================= INICIALIZAR ================= */
 observarReveal();
+renderCalendario();
