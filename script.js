@@ -1,4 +1,31 @@
-/* ================= REVEAL (topo para evitar ReferenceError) ================= */
+/* =====================================================================
+   CONFIGURAÇÃO RÁPIDA — altere apenas aqui quando precisar
+   ===================================================================== */
+const CONFIG = {
+  telefoneExibicao: "+55 79 9803-8292",
+  telefoneLink:     "557998038292",     // apenas números: 55 + DDD + número
+  cidade:           "Estância",
+  estado:           "Sergipe",
+  bairro:           "Bairro: Jardim Clea",
+  horarios:         "[DIAS E HORÁRIOS]",
+  ano:              new Date().getFullYear()
+};
+
+/* ================= APLICAR CONFIG NA PÁGINA ================= */
+document.querySelectorAll('[data-zap]').forEach(el => {
+  el.href = `https://wa.me/${CONFIG.telefoneLink}`;
+});
+document.querySelectorAll('[data-telefone]').forEach(el => {
+  el.textContent = CONFIG.telefoneExibicao;
+});
+document.querySelectorAll('[data-local]').forEach(el => {
+  el.textContent = `${CONFIG.cidade} — ${CONFIG.estado} · ${CONFIG.bairro}`;
+});
+document.querySelectorAll('[data-ano]').forEach(el => {
+  el.textContent = CONFIG.ano;
+});
+
+/* ================= REVEAL ================= */
 let observador;
 
 function observarReveal(){
@@ -123,7 +150,7 @@ const faq = [
   },
   {
     p: "Onde são realizados os atendimentos?",
-    r: "Os atendimentos acontecem em [INFORMAR LOCALIZAÇÃO OU REGIÃO]. Entre em contato para receber as informações completas."
+    r: `Os atendimentos acontecem em ${CONFIG.cidade} — ${CONFIG.estado}, bairro ${CONFIG.bairro}. Entre em contato para receber as informações completas.`
   }
 ];
 
@@ -166,12 +193,13 @@ faq.forEach(item => {
   const div = document.createElement('div');
   div.className = 'faq-item reveal';
   div.innerHTML = `
-    <button>${item.p}<span>+</span></button>
+    <button aria-expanded="false">${item.p}<span>+</span></button>
     <div class="resposta"><p>${item.r}</p></div>
   `;
   div.querySelector('button').onclick = () => {
     const aberto = div.classList.toggle('aberto');
     div.querySelector('span').textContent = aberto ? '−' : '+';
+    div.querySelector('button').setAttribute('aria-expanded', aberto);
   };
   faqEl.appendChild(div);
 });
@@ -257,7 +285,6 @@ document.addEventListener('keydown', e => {
 });
 
 /* ================= FORMULÁRIO -> WHATSAPP ================= */
-/* ⚠️ TROQUE SEUNUMERO PELO SEU NÚMERO: 55 + DDD + número (ex.: 5511999999999) */
 document.getElementById('formOrcamento').onsubmit = e => {
   e.preventDefault();
   const nome     = document.getElementById('nome').value;
@@ -271,7 +298,10 @@ document.getElementById('formOrcamento').onsubmit = e => {
     `Cabelo: ${cabelo || '-'}.\n` +
     `Material: ${material || '-'}.`;
 
-  window.open(`https://wa.me/SEUNUMERO?text=${encodeURIComponent(msg)}`, '_blank');
+  window.open(
+    `https://wa.me/${CONFIG.telefoneLink}?text=${encodeURIComponent(msg)}`,
+    '_blank'
+  );
 };
 
 /* ================= HEADER + PROGRESSO + MENU ATIVO ================= */
@@ -301,3 +331,6 @@ const menu = document.getElementById('menu');
 const toggle = document.getElementById('menuToggle');
 toggle.onclick = () => menu.classList.toggle('aberto');
 linksMenu.forEach(a => a.onclick = () => menu.classList.remove('aberto'));
+
+/* ================= REVEAL INICIAL ================= */
+observarReveal();

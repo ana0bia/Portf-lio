@@ -4,20 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Entre Fios — Tranças, cuidado e identidade</title>
-<meta name="description" content="Entre Fios — tranças, penteados e cuidado. Beleza que se entrelaça com a sua identidade.">
+<meta name="description" content="Entre Fios — tranças, penteados e cuidado em Estância/SE. Beleza que se entrelaça com a sua identidade.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* Paleta Oficial da Marca */
   --bege:#F6F0E6;
   --marrom:#765746;
   --terracota:#B87559;
   --oliva:#73775A;
   --areia:#E8DCCB;
 
-  /* Tons de apoio para profundidade e leitura */
   --terracota-escuro:#8E4F37;
   --creme:#FBF6EE;
   --carvao:#3B2820;
@@ -31,7 +29,7 @@
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{
   font-family:'Plus Jakarta Sans',system-ui,sans-serif;
   background:var(--creme);
@@ -40,7 +38,7 @@ body{
   -webkit-font-smoothing:antialiased;
   overflow-x:hidden;
 }
-h1,h2,h3,h4,.serif{
+h1,h2,h3,h4{
   font-family:'Cormorant Garamond',Georgia,serif;
   font-weight:600;
   line-height:1.08;
@@ -61,25 +59,25 @@ button{font-family:inherit}
 /* ===== HEADER ===== */
 header{
   position:sticky;top:0;z-index:100;
-  background:rgba(251,246,238,.9);
+  background:rgba(251,246,238,.92);
   backdrop-filter:blur(14px) saturate(150%);
   border-bottom:1px solid var(--linha);
   transition:var(--ease);
 }
 header.compacto{box-shadow:0 8px 30px rgba(59,40,32,.08)}
 nav{
-  max-width:1200px;margin:auto;padding:14px 24px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  max-width:1200px;margin:auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
 }
 .logo{
   display:flex;align-items:center;gap:10px;
   font-family:'Cormorant Garamond',serif;
-  font-size:1.6rem;font-weight:700;letter-spacing:.3px;
+  font-size:1.55rem;font-weight:700;letter-spacing:.3px;
 }
-.logo svg{width:26px;height:26px;color:var(--terracota)}
+.logo svg{width:24px;height:24px;color:var(--terracota);flex:0 0 24px}
 .logo em{font-style:normal;color:var(--terracota)}
 
-.menu{display:flex;gap:22px;font-size:.85rem;font-weight:500}
+.menu{display:flex;gap:20px;font-size:.84rem;font-weight:500}
 .menu a{position:relative;padding:6px 0;transition:color var(--ease)}
 .menu a::after{
   content:"";position:absolute;left:0;bottom:0;height:2px;width:0;
@@ -90,49 +88,40 @@ nav{
 
 .menu-toggle{
   display:none;background:none;border:none;font-size:1.5rem;
-  color:var(--carvao);cursor:pointer;
+  color:var(--carvao);cursor:pointer;padding:4px 8px;
 }
 
 /* ===== HERO ===== */
-.hero{
-  position:relative;
-  background:var(--terracota-escuro);
-  color:var(--creme);
-  overflow:hidden;
-}
+.hero{position:relative;background:var(--terracota-escuro);color:var(--creme);overflow:hidden}
 .hero-grid{
   max-width:1200px;margin:auto;
   display:grid;grid-template-columns:1.05fr .95fr;
   min-height:min(86vh,740px);
 }
 .hero-texto{
-  padding:86px 24px 80px 48px;
+  padding:84px 24px 76px 48px;
   display:flex;flex-direction:column;justify-content:center;
   position:relative;z-index:2;
 }
 .hero-simbolo{
-  width:52px;height:52px;border-radius:50%;
+  width:50px;height:50px;border-radius:50%;
   border:1.5px solid rgba(251,246,238,.45);
-  display:grid;place-items:center;margin-bottom:24px;
-  color:var(--creme);
+  display:grid;place-items:center;margin-bottom:22px;color:var(--creme);
 }
-.hero-simbolo svg{width:24px;height:24px}
+.hero-simbolo svg{width:22px;height:22px}
 .eyebrow{
-  font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
-  font-weight:600;color:var(--areia);margin-bottom:14px;
+  font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;
+  font-weight:600;color:var(--areia);margin-bottom:12px;
 }
-.hero h1{
-  font-size:clamp(2.8rem,6.5vw,5rem);
-  line-height:.96;margin-bottom:16px;
-}
+.hero h1{font-size:clamp(2.6rem,6.2vw,4.8rem);line-height:.96;margin-bottom:14px}
 .hero h1 span{color:var(--areia);font-style:italic}
 .hero .destaque{
   font-family:'Cormorant Garamond',serif;
-  font-size:clamp(1.25rem,2.2vw,1.65rem);
-  color:var(--areia);margin-bottom:16px;font-style:italic;
+  font-size:clamp(1.2rem,2.1vw,1.55rem);
+  color:var(--areia);margin-bottom:14px;font-style:italic;
 }
 .hero p.lead{
-  color:rgba(251,246,238,.85);max-width:46ch;margin-bottom:32px;font-size:.96rem;
+  color:rgba(251,246,238,.86);max-width:46ch;margin-bottom:30px;font-size:.94rem;
 }
 .hero-acoes{display:flex;gap:12px;flex-wrap:wrap}
 
@@ -142,7 +131,7 @@ nav{
     linear-gradient(180deg,rgba(142,79,55,.25),rgba(142,79,55,.55)),
     url('fotos/trabalho01.jpg') center/cover no-repeat,
     var(--terracota);
-  min-height:360px;
+  min-height:340px;
 }
 .hero-visual::after{
   content:"";position:absolute;inset:0;
@@ -154,10 +143,9 @@ nav{
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
   background:var(--creme);color:var(--terracota-escuro);
-  padding:14px 28px;border-radius:999px;
-  font-weight:600;font-size:.9rem;
-  border:none;cursor:pointer;
-  transition:var(--ease);
+  padding:14px 26px;border-radius:999px;
+  font-weight:600;font-size:.88rem;
+  border:none;cursor:pointer;transition:var(--ease);
   box-shadow:0 10px 24px rgba(0,0,0,.14);
 }
 .btn:hover{transform:translateY(-2px);background:#fff;box-shadow:0 14px 30px rgba(0,0,0,.2)}
@@ -170,43 +158,35 @@ nav{
 .btn.outline:hover{background:rgba(251,246,238,.12);border-color:var(--creme)}
 
 /* ===== SEÇÕES ===== */
-section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
-.bloco-topo{max-width:760px;margin-bottom:46px}
+section.bloco{max-width:1200px;margin:auto;padding:88px 20px}
+.bloco-topo{max-width:760px;margin-bottom:44px}
 .bloco-topo .eyebrow{color:var(--terracota)}
-.titulo{
-  font-size:clamp(2.2rem,4.5vw,3.3rem);
-  margin-bottom:12px;color:var(--carvao);
-}
-.lead{color:#5d4537;font-size:1rem}
-.divisor{
-  width:52px;height:3px;border-radius:3px;
-  background:var(--terracota);margin-top:18px;
-}
+.titulo{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:12px;color:var(--carvao)}
+.lead{color:#5d4537;font-size:.98rem}
+.divisor{width:52px;height:3px;border-radius:3px;background:var(--terracota);margin-top:16px}
 
 /* ===== SOBRE ===== */
-.sobre-grid{
-  display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;
-}
-.sobre-texto p{margin-bottom:16px;color:#5d4537;font-size:.96rem}
+.sobre-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.sobre-texto p{margin-bottom:14px;color:#5d4537;font-size:.94rem}
 .sobre-texto .assinatura{
   font-family:'Cormorant Garamond',serif;font-style:italic;
-  font-size:1.35rem;color:var(--terracota);margin-top:20px;
+  font-size:1.3rem;color:var(--terracota);margin-top:18px;
 }
-.sobre-cards{display:grid;gap:14px;margin-top:26px}
+.sobre-cards{display:grid;gap:12px;margin-top:24px}
 .mini-card{
   display:flex;gap:14px;align-items:flex-start;
   background:var(--creme);border:1px solid var(--linha);
-  border-radius:18px;padding:18px 20px;
+  border-radius:18px;padding:16px 18px;
   box-shadow:var(--shadow-soft);transition:var(--ease);
 }
 .mini-card:hover{transform:translateY(-3px);border-color:rgba(184,117,89,.4)}
 .mini-card .ic{
-  width:40px;height:40px;flex:0 0 40px;border-radius:12px;
+  width:38px;height:38px;flex:0 0 38px;border-radius:12px;
   background:var(--areia);color:var(--terracota);
   display:grid;place-items:center;
 }
-.mini-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:2px}
-.mini-card p{font-size:.84rem;color:#6b5344}
+.mini-card h4{font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;font-weight:700;margin-bottom:2px}
+.mini-card p{font-size:.82rem;color:#6b5344}
 
 .sobre-visual{
   position:relative;border-radius:var(--radius);overflow:hidden;
@@ -214,30 +194,29 @@ section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
 }
 .sobre-visual img{width:100%;height:100%;object-fit:cover}
 .sobre-visual .selo{
-  position:absolute;left:18px;bottom:18px;
+  position:absolute;left:16px;bottom:16px;
   background:rgba(251,246,238,.94);color:var(--carvao);
-  padding:12px 18px;border-radius:16px;
-  font-family:'Cormorant Garamond',serif;font-size:1.1rem;
+  padding:10px 16px;border-radius:16px;
+  font-family:'Cormorant Garamond',serif;font-size:1.05rem;
   box-shadow:0 10px 24px rgba(0,0,0,.16);backdrop-filter:blur(6px);
 }
 .sobre-visual .selo small{
   display:block;font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
+  font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
   color:var(--terracota);font-weight:700;
 }
 
-/* ===== SERVIÇOS (CARDS DETALHADOS) ===== */
+/* ===== SERVIÇOS ===== */
 .servicos-grid{
-  display:grid;gap:20px;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  display:grid;gap:18px;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
 }
 .servico-card{
   position:relative;background:var(--creme);
-  border-radius:var(--radius-sm);padding:26px;
+  border-radius:var(--radius-sm);padding:24px;
   border:1px solid var(--linha);
   box-shadow:0 4px 14px rgba(59,40,32,.04);
-  transition:var(--ease);display:flex;flex-direction:column;
-  overflow:hidden;
+  transition:var(--ease);display:flex;flex-direction:column;overflow:hidden;
 }
 .servico-card::before{
   content:"";position:absolute;left:0;top:0;width:100%;height:4px;
@@ -247,38 +226,38 @@ section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
 .servico-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:rgba(184,117,89,.35)}
 .servico-card:hover::before{transform:scaleX(1)}
 .servico-card .icone{
-  width:44px;height:44px;border-radius:14px;
+  width:42px;height:42px;border-radius:14px;
   background:var(--areia);color:var(--terracota);
-  display:grid;place-items:center;font-size:1.15rem;margin-bottom:16px;
+  display:grid;place-items:center;font-size:1.1rem;margin-bottom:14px;
 }
-.servico-card h3{font-size:1.5rem;margin-bottom:8px;color:var(--carvao)}
-.servico-card p{font-size:.9rem;color:#5d4537;margin-bottom:12px}
+.servico-card h3{font-size:1.45rem;margin-bottom:6px;color:var(--carvao)}
+.servico-card p{font-size:.88rem;color:#5d4537;margin-bottom:10px}
 .servico-card .indicacao{
-  font-size:.82rem;color:var(--marrom);
+  font-size:.8rem;color:var(--marrom);
   background:rgba(232,220,203,.5);
-  padding:8px 12px;border-radius:10px;margin-bottom:16px;
+  padding:8px 12px;border-radius:10px;margin-bottom:14px;
 }
 .servico-card .valor{
   margin-top:auto;font-family:'Cormorant Garamond',serif;
-  font-size:1.25rem;font-weight:700;color:var(--terracota);
+  font-size:1.2rem;font-weight:700;color:var(--terracota);
   display:flex;justify-content:space-between;align-items:center;
   padding-top:12px;border-top:1px solid var(--linha);
 }
 
 /* ===== PORTFÓLIO ===== */
-.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
 .filtro{
   padding:8px 18px;border-radius:999px;
   border:1.4px solid rgba(118,87,70,.3);
   background:transparent;color:var(--marrom);
-  cursor:pointer;font-size:.82rem;font-weight:600;transition:var(--ease);
+  cursor:pointer;font-size:.8rem;font-weight:600;transition:var(--ease);
 }
 .filtro:hover{border-color:var(--terracota);color:var(--terracota)}
 .filtro.ativo{background:var(--carvao);border-color:var(--carvao);color:var(--creme)}
 
 .galeria{
-  display:grid;gap:18px;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  display:grid;gap:16px;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
 }
 .foto{
   position:relative;border-radius:var(--radius-sm);overflow:hidden;
@@ -291,47 +270,41 @@ section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
 .foto .tag{
   position:absolute;left:12px;bottom:12px;
   background:rgba(251,246,238,.94);color:var(--carvao);
-  padding:6px 14px;border-radius:999px;font-size:.74rem;font-weight:700;
+  padding:6px 14px;border-radius:999px;font-size:.72rem;font-weight:700;
   backdrop-filter:blur(4px);
 }
 .foto .ver{
   position:absolute;inset:0;display:grid;place-items:center;
   background:linear-gradient(180deg,transparent 45%,rgba(59,40,32,.62));
-  color:var(--creme);font-family:'Cormorant Garamond',serif;font-size:1.25rem;
+  color:var(--creme);font-family:'Cormorant Garamond',serif;font-size:1.2rem;
   opacity:0;transition:opacity var(--ease);
 }
 .foto:hover .ver{opacity:1}
 
 /* ===== NOSSO CUIDADO ===== */
-.cuidado-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;
-}
-.lista-cuidado{
-  list-style:none;display:grid;gap:14px;margin-top:20px;
-}
+.cuidado-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.cuidado-grid h3{font-size:1.65rem;margin-bottom:10px}
+.lista-cuidado{list-style:none;display:grid;gap:12px;margin-top:16px}
 .lista-cuidado li{
-  display:flex;gap:14px;align-items:flex-start;
+  display:flex;gap:12px;align-items:flex-start;
   background:var(--creme);border:1px solid var(--linha);
-  padding:16px 18px;border-radius:16px;font-size:.92rem;
+  padding:14px 16px;border-radius:16px;font-size:.9rem;
   box-shadow:var(--shadow-soft);
 }
-.lista-cuidado li::before{
-  content:"✦";color:var(--terracota);font-size:1.1rem;line-height:1;
-}
+.lista-cuidado li::before{content:"✦";color:var(--terracota);font-size:1.05rem;line-height:1}
 
 /* ===== VALORES ===== */
-.valores-grid{
-  display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start;
-}
+.valores-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
 .tabela-wrap{
   background:var(--creme);border-radius:var(--radius);
-  border:1px solid var(--linha);overflow:hidden;box-shadow:var(--shadow-soft);
+  border:1px solid var(--linha);overflow-x:auto;
+  box-shadow:var(--shadow-soft);-webkit-overflow-scrolling:touch;
 }
-.tabela-servicos{width:100%;border-collapse:collapse}
-.tabela-servicos th,.tabela-servicos td{padding:16px 20px;text-align:left;font-size:.9rem}
+.tabela-servicos{width:100%;border-collapse:collapse;min-width:420px}
+.tabela-servicos th,.tabela-servicos td{padding:14px 18px;text-align:left;font-size:.88rem}
 .tabela-servicos th{
   background:var(--areia);font-family:'Cormorant Garamond',serif;
-  font-size:1.12rem;font-weight:600;color:var(--carvao);
+  font-size:1.08rem;font-weight:600;color:var(--carvao);
 }
 .tabela-servicos td:last-child{text-align:right;font-weight:700;color:var(--terracota);white-space:nowrap}
 .tabela-servicos tr+tr td{border-top:1px solid var(--linha)}
@@ -340,15 +313,15 @@ section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
 
 .valores-destaque{
   background:var(--terracota-escuro);color:var(--creme);
-  border-radius:var(--radius);padding:34px;
+  border-radius:var(--radius);padding:30px;
   box-shadow:var(--shadow);position:relative;overflow:hidden;
 }
-.valores-destaque h3{font-size:1.8rem;margin-bottom:10px}
-.valores-destaque p{font-size:.9rem;opacity:.92;margin-bottom:16px}
+.valores-destaque h3{font-size:1.7rem;margin-bottom:10px}
+.valores-destaque p{font-size:.88rem;opacity:.92;margin-bottom:16px}
 .valores-destaque::after{
   content:"";position:absolute;right:-60px;bottom:-60px;
-  width:200px;height:200px;border-radius:50%;
-  border:28px solid rgba(246,240,230,.08);pointer-events:none;
+  width:190px;height:190px;border-radius:50%;
+  border:26px solid rgba(246,240,230,.08);pointer-events:none;
 }
 
 /* ===== DÚVIDAS (FAQ) ===== */
@@ -359,48 +332,70 @@ section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
 }
 .faq-item.aberto{border-color:rgba(184,117,89,.45);box-shadow:var(--shadow-soft)}
 .faq-item button{
-  width:100%;text-align:left;padding:18px 22px;
+  width:100%;text-align:left;padding:16px 20px;
   background:none;border:none;cursor:pointer;
-  font-family:'Cormorant Garamond',serif;font-size:1.22rem;
+  font-family:'Cormorant Garamond',serif;font-size:1.18rem;
   color:var(--carvao);display:flex;justify-content:space-between;align-items:center;
+  gap:12px;
 }
+.faq-item button:focus-visible{outline:2px solid var(--terracota);outline-offset:-2px}
 .faq-item .resposta{
   max-height:0;overflow:hidden;transition:max-height .35s ease;
-  padding:0 22px;font-size:.92rem;color:#5d4537;
+  padding:0 20px;font-size:.9rem;color:#5d4537;
 }
-.faq-item.aberto .resposta{max-height:260px;padding-bottom:20px}
+.faq-item.aberto .resposta{max-height:300px;padding-bottom:18px}
 
 /* ===== CONTATO ===== */
-.contato-grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center;
-}
-.contato-lista{display:grid;gap:12px;margin-top:24px}
+.contato-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.contato-lista{display:grid;gap:10px;margin-top:20px}
 .contato-lista a,.contato-lista div{
   display:flex;gap:12px;align-items:center;
   background:var(--creme);border:1px solid var(--linha);
-  padding:14px 18px;border-radius:16px;
-  font-size:.9rem;font-weight:600;transition:var(--ease);
+  padding:12px 16px;border-radius:16px;
+  font-size:.88rem;font-weight:600;transition:var(--ease);
+  word-break:break-word;
 }
 .contato-lista a:hover{border-color:var(--terracota);transform:translateX(4px)}
 .contato-lista .ic{
-  width:36px;height:36px;border-radius:10px;flex:0 0 36px;
+  width:34px;height:34px;border-radius:10px;flex:0 0 34px;
   background:var(--areia);color:var(--terracota);
   display:grid;place-items:center;
 }
 
-/* ===== FAIXA FINAL DE CHAMADA ===== */
+.form-wrap{
+  background:var(--creme);border-radius:var(--radius);
+  padding:28px;border:1px solid var(--linha);
+  box-shadow:var(--shadow);display:grid;gap:14px;
+}
+.campo{display:grid;gap:6px}
+.campo label{font-size:.8rem;font-weight:700;color:var(--carvao)}
+.campo input,.campo select,.campo textarea{
+  width:100%;padding:12px 14px;border-radius:14px;
+  border:1.4px solid rgba(118,87,70,.2);
+  background:var(--bege);color:var(--carvao);
+  font-family:inherit;font-size:.9rem;
+  transition:border-color var(--ease),box-shadow var(--ease);
+}
+.campo input:focus,.campo select:focus,.campo textarea:focus{
+  outline:none;border-color:var(--terracota);
+  box-shadow:0 0 0 4px rgba(184,117,89,.15);
+}
+.campo textarea{min-height:80px;resize:vertical}
+.form-wrap .btn{width:100%}
+
+/* ===== CHAMADA FINAL ===== */
 .cta-final{
   background:var(--carvao);color:var(--creme);
-  text-align:center;padding:80px 24px;position:relative;overflow:hidden;
+  text-align:center;padding:76px 20px;position:relative;overflow:hidden;
 }
-.cta-final h2{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:12px}
-.cta-final p{max-width:54ch;margin:0 auto 28px;opacity:.85;font-size:.96rem}
+.cta-final h2{font-size:clamp(2rem,4.4vw,3.2rem);margin-bottom:12px}
+.cta-final p{max-width:54ch;margin:0 auto 26px;opacity:.85;font-size:.92rem}
 
 /* ===== MODAL ===== */
 .modal{
   position:fixed;inset:0;z-index:200;
   background:rgba(59,40,32,.9);backdrop-filter:blur(8px);
-  display:none;align-items:center;justify-content:center;padding:24px;
+  display:none;align-items:center;justify-content:center;padding:20px;
 }
 .modal.aberto{display:flex;animation:aparecer .3s ease}
 .modal-caixa{
@@ -410,49 +405,49 @@ section.bloco{max-width:1200px;margin:auto;padding:92px 24px}
   box-shadow:0 30px 80px rgba(0,0,0,.45);
 }
 .modal-caixa img{width:100%;height:100%;object-fit:cover;min-height:320px}
-.modal-info{padding:34px;display:flex;flex-direction:column;justify-content:center}
+.modal-info{padding:32px;display:flex;flex-direction:column;justify-content:center}
 .modal-info .cat{
-  display:inline-block;margin-bottom:14px;padding:5px 14px;border-radius:999px;
+  display:inline-block;margin-bottom:12px;padding:5px 14px;border-radius:999px;
   background:var(--areia);color:var(--terracota);
-  font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  align-self:flex-start;
 }
-.modal-info h3{font-size:2rem;margin-bottom:10px}
-.modal-info p{font-size:.94rem;color:#5d4537}
+.modal-info h3{font-size:1.9rem;margin-bottom:8px}
+.modal-info p{font-size:.9rem;color:#5d4537}
 .modal-fechar{
-  position:fixed;top:22px;right:24px;width:46px;height:46px;border-radius:50%;
-  background:var(--creme);border:none;font-size:1.3rem;color:var(--carvao);
-  cursor:pointer;transition:var(--ease);
+  position:fixed;top:20px;right:20px;width:44px;height:44px;border-radius:50%;
+  background:var(--creme);border:none;font-size:1.25rem;color:var(--carvao);
+  cursor:pointer;transition:var(--ease);z-index:210;
 }
 .modal-fechar:hover{transform:rotate(90deg)}
 .modal-seta{
   position:fixed;top:50%;transform:translateY(-50%);
-  width:46px;height:46px;border-radius:50%;border:none;
-  background:var(--creme);color:var(--carvao);font-size:1.2rem;
-  cursor:pointer;transition:var(--ease);
+  width:44px;height:44px;border-radius:50%;border:none;
+  background:var(--creme);color:var(--carvao);font-size:1.15rem;
+  cursor:pointer;transition:var(--ease);z-index:210;
 }
 .modal-seta:hover{background:var(--terracota);color:var(--creme)}
-.modal-seta.anterior{left:22px}
-.modal-seta.proxima{right:22px}
+.modal-seta.anterior{left:18px}
+.modal-seta.proxima{right:18px}
 
 /* ===== WHATSAPP FLUTUANTE ===== */
 .zap{
-  position:fixed;right:22px;bottom:22px;z-index:90;
-  width:58px;height:58px;border-radius:50%;
+  position:fixed;right:18px;bottom:18px;z-index:90;
+  width:56px;height:56px;border-radius:50%;
   background:#25D366;color:#fff;display:grid;place-items:center;
-  box-shadow:0 12px 30px rgba(37,211,102,.45);
-  transition:var(--ease);
+  box-shadow:0 12px 30px rgba(37,211,102,.45);transition:var(--ease);
 }
 .zap:hover{transform:scale(1.08) translateY(-2px)}
-.zap svg{width:28px;height:28px}
+.zap svg{width:26px;height:26px}
 
 /* ===== FOOTER ===== */
 footer{
   background:var(--marrom);color:var(--bege);
-  padding:52px 24px 36px;text-align:center;
+  padding:48px 20px 32px;text-align:center;
 }
-footer .logo{justify-content:center;color:var(--bege);font-size:1.8rem;margin-bottom:8px}
-footer p{opacity:.85;font-size:.88rem;margin-top:4px}
-footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+footer .logo{justify-content:center;color:var(--bege);font-size:1.7rem;margin-bottom:6px}
+footer p{opacity:.85;font-size:.85rem;margin-top:4px}
+footer .fim{margin-top:20px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
 
 /* ===== REVEAL ===== */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
@@ -464,26 +459,40 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
 /* ===== RESPONSIVO ===== */
 @media(max-width:960px){
   .hero-grid,.sobre-grid,.cuidado-grid,.valores-grid,.contato-grid{grid-template-columns:1fr}
-  .hero-texto{padding:72px 24px 54px}
-  .hero-visual{min-height:280px}
+  .hero-texto{padding:68px 20px 50px}
+  .hero-visual{min-height:260px}
+  .sobre-visual{max-width:480px;margin:auto}
 }
 @media(max-width:820px){
+  nav{padding:12px 16px}
   .menu{
-    position:fixed;top:62px;left:0;right:0;
+    position:fixed;top:58px;left:0;right:0;
     background:var(--creme);flex-direction:column;gap:0;
     padding:8px 0;border-bottom:1px solid var(--linha);
     box-shadow:0 12px 30px rgba(59,40,32,.12);
     transform:translateY(-140%);transition:transform var(--ease);
+    max-height:calc(100vh - 58px);overflow-y:auto;
   }
   .menu.aberto{transform:translateY(0)}
-  .menu a{padding:14px 24px;border-bottom:1px solid var(--linha)}
+  .menu a{padding:14px 20px;border-bottom:1px solid var(--linha)}
   .menu a::after{display:none}
   .menu-toggle{display:block}
-  section.bloco{padding:64px 20px}
+  section.bloco{padding:60px 16px}
   .modal-caixa{grid-template-columns:1fr}
   .modal-caixa img{min-height:220px;max-height:40vh}
-  .modal-info{padding:24px}
+  .modal-info{padding:22px}
   .modal-seta{display:none}
+  .faq-item button{font-size:1.08rem;padding:14px 16px}
+  .faq-item .resposta{padding:0 16px}
+}
+@media(max-width:520px){
+  .hero h1{font-size:2.4rem}
+  .btn{padding:12px 22px;font-size:.84rem}
+  .hero-acoes{flex-direction:column;align-items:stretch}
+  .hero-acoes .btn{width:100%}
+  .servico-card{padding:20px}
+  .form-wrap{padding:22px}
+  .zap{width:52px;height:52px;right:14px;bottom:14px}
 }
 </style>
 </head>
@@ -491,7 +500,7 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
 
 <div id="progresso"></div>
 
-<!-- ===== HEADER (Ordem estratégica recomendada) ===== -->
+<!-- ===== HEADER ===== -->
 <header id="header">
   <nav>
     <a href="#inicio" class="logo">
@@ -514,7 +523,7 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
   </nav>
 </header>
 
-<!-- 1. INÍCIO / HERO -->
+<!-- 1. INÍCIO -->
 <section class="hero" id="inicio">
   <div class="hero-grid">
     <div class="hero-texto">
@@ -549,22 +558,10 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
 
   <div class="sobre-grid">
     <div class="sobre-texto reveal">
-      <p>
-        A Entre Fios nasceu da vontade de transformar o cuidado com os cabelos em uma
-        experiência de criatividade, autoestima e expressão pessoal.
-      </p>
-      <p>
-        Nosso trabalho é inspirado na beleza das tranças, na versatilidade dos penteados
-        e na riqueza de possibilidades que cada cabelo oferece.
-      </p>
-      <p>
-        Cada atendimento é realizado com dedicação, buscando respeitar as características,
-        preferências e necessidades de cada cliente.
-      </p>
-      <p>
-        Acreditamos que não existe uma única maneira de expressar a beleza. Existem diferentes
-        estilos, histórias e personalidades — e cada detalhe pode fazer parte disso.
-      </p>
+      <p>A Entre Fios nasceu da vontade de transformar o cuidado com os cabelos em uma experiência de criatividade, autoestima e expressão pessoal.</p>
+      <p>Nosso trabalho é inspirado na beleza das tranças, na versatilidade dos penteados e na riqueza de possibilidades que cada cabelo oferece.</p>
+      <p>Cada atendimento é realizado com dedicação, buscando respeitar as características, preferências e necessidades de cada cliente.</p>
+      <p>Acreditamos que não existe uma única maneira de expressar a beleza. Existem diferentes estilos, histórias e personalidades — e cada detalhe pode fazer parte disso.</p>
       <p class="assinatura">Entre Fios: tranças, cuidado e identidade.</p>
 
       <div class="sobre-cards">
@@ -608,10 +605,7 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
   <div class="bloco-topo reveal">
     <div class="eyebrow">03. Serviços</div>
     <h2 class="titulo">Encontre o estilo que combina com você.</h2>
-    <p class="lead">
-      Tranças e penteados versáteis para diferentes ocasiões, estilos e preferências.
-      Conheça algumas das opções disponíveis na Entre Fios.
-    </p>
+    <p class="lead">Tranças e penteados versáteis para diferentes ocasiões, estilos e preferências. Conheça algumas das opções disponíveis na Entre Fios.</p>
     <div class="divisor"></div>
   </div>
   <div class="servicos-grid" id="gridServicos"></div>
@@ -622,10 +616,7 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
   <div class="bloco-topo reveal">
     <div class="eyebrow">04. Portfólio</div>
     <h2 class="titulo">Trabalhos realizados.</h2>
-    <p class="lead">
-      Cada trabalho representa uma etapa do meu desenvolvimento e da construção da Entre Fios.
-      Toque em uma foto para ampliar e ver os detalhes.
-    </p>
+    <p class="lead">Cada trabalho representa uma etapa do meu desenvolvimento e da construção da Entre Fios. Toque em uma foto para ampliar e ver os detalhes.</p>
     <div class="divisor"></div>
   </div>
   <div class="filtros" id="filtros"></div>
@@ -637,24 +628,18 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
   <div class="bloco-topo reveal">
     <div class="eyebrow">05. Nosso cuidado</div>
     <h2 class="titulo">Cada detalhe importa.</h2>
-    <p class="lead">
-      Um bom penteado começa muito antes da finalização. Buscamos manter atenção aos detalhes
-      durante todo o atendimento, desde a escolha do modelo até o acabamento.
-    </p>
+    <p class="lead">Um bom penteado começa muito antes da finalização. Buscamos manter atenção aos detalhes durante todo o atendimento, desde a escolha do modelo até o acabamento.</p>
     <div class="divisor"></div>
   </div>
 
   <div class="cuidado-grid">
     <div class="reveal">
-      <h3 style="font-size:1.7rem;margin-bottom:12px">Cuidados após o atendimento</h3>
-      <p class="lead">
-        Alguns cuidados ajudam a preservar a aparência do penteado e a manter os cabelos
-        confortáveis durante o período de uso.
-      </p>
+      <h3>Cuidados após o atendimento</h3>
+      <p class="lead">Alguns cuidados ajudam a preservar a aparência do penteado e a manter os cabelos confortáveis durante o período de uso.</p>
       <ul class="lista-cuidado" id="listaCuidadoPos"></ul>
     </div>
     <div class="reveal">
-      <h3 style="font-size:1.7rem;margin-bottom:12px">Durante o atendimento</h3>
+      <h3>Durante o atendimento</h3>
       <ul class="lista-cuidado" id="listaCuidadoAtendimento"></ul>
     </div>
   </div>
@@ -665,19 +650,14 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
   <div class="bloco-topo reveal">
     <div class="eyebrow">07. Valores</div>
     <h2 class="titulo">Serviços e valores.</h2>
-    <p class="lead">
-      Os valores variam de acordo com o modelo escolhido, o comprimento e o volume dos cabelos,
-      a quantidade de divisões e o tempo necessário. Os preços abaixo são valores iniciais.
-    </p>
+    <p class="lead">Os valores variam de acordo com o modelo escolhido, o comprimento e o volume dos cabelos, a quantidade de divisões e o tempo necessário. Os preços abaixo são valores iniciais.</p>
     <div class="divisor"></div>
   </div>
 
   <div class="valores-grid">
     <div class="tabela-wrap reveal">
       <table class="tabela-servicos">
-        <thead>
-          <tr><th>Serviço</th><th>A partir de</th></tr>
-        </thead>
+        <thead><tr><th>Serviço</th><th>A partir de</th></tr></thead>
         <tbody>
           <tr><td>Nagô</td><td>R$ [VALOR]</td></tr>
           <tr><td>Tranças boxeadoras</td><td>R$ [VALOR]</td></tr>
@@ -692,10 +672,7 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
 
     <div class="valores-destaque reveal">
       <h3>Orçamento personalizado</h3>
-      <p>
-        Para receber um orçamento mais preciso, entre em contato e informe qual estilo deseja realizar.
-        O orçamento final será informado antes da confirmação do agendamento.
-      </p>
+      <p>Para receber um orçamento mais preciso, entre em contato e informe qual estilo deseja realizar. O orçamento final será informado antes da confirmação do agendamento.</p>
       <a class="btn" href="#contato">Solicitar orçamento</a>
     </div>
   </div>
@@ -711,30 +688,27 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
   <div class="faq" id="faq"></div>
 </section>
 
-<!-- 8. CONTATO / AGENDAMENTO -->
+<!-- 8. CONTATO -->
 <section class="bloco" id="contato">
   <div class="contato-grid">
     <div class="contato-info reveal">
       <div class="eyebrow">08. Agendamento</div>
       <h2 class="titulo">Vamos escolher seu próximo penteado?</h2>
-      <p class="lead">
-        Gostou de algum modelo ou tem uma ideia diferente em mente? Entre em contato para conversar
-        sobre o penteado desejado, consultar valores e verificar a disponibilidade de horários.
-      </p>
+      <p class="lead">Gostou de algum modelo ou tem uma ideia diferente em mente? Entre em contato para conversar sobre o penteado desejado, consultar valores e verificar a disponibilidade de horários.</p>
       <div class="contato-lista">
-        <a href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener">
-          <span class="ic">✆</span> Agendar pelo WhatsApp
+        <a data-zap href="#" target="_blank" rel="noopener">
+          <span class="ic">✆</span> <span data-zap-texto>Agendar pelo WhatsApp</span>
         </a>
-        <a href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener">
+        <a data-zap href="#" target="_blank" rel="noopener">
           <span class="ic">◷</span> Consultar disponibilidade
         </a>
-        <div><span class="ic">⌖</span> [CIDADE/BAIRRO]</div>
-        <div><span class="ic">☎</span> Telefone: [SEU NÚMERO, SE DIFERENTE]</div>
+        <div><span class="ic">⌖</span> <span data-local>Estância — Sergipe · Jardim Clea</span></div>
+        <div><span class="ic">☎</span> Telefone: <span data-telefone>+55 79 9803-8292</span></div>
         <div><span class="ic">✦</span> Atendimento: [DIAS E HORÁRIOS]</div>
       </div>
     </div>
 
-    <form class="form-wrap reveal" id="formOrcamento" style="background:var(--creme);border-radius:var(--radius);padding:32px;border:1px solid var(--linha);box-shadow:var(--shadow);display:grid;gap:16px">
+    <form class="form-wrap reveal" id="formOrcamento">
       <div class="campo">
         <label for="nome">Seu nome</label>
         <input type="text" id="nome" required placeholder="Como posso te chamar?">
@@ -768,27 +742,25 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
 <!-- 10. ENCERRAMENTO -->
 <section class="cta-final">
   <h2>Sua beleza, sua identidade, seu estilo.</h2>
-  <p>
-    Cada fio carrega possibilidades. Cada trança pode contar uma história.
-    Na Entre Fios, acreditamos na beleza dos detalhes, na liberdade de expressão e no cuidado presente em cada criação.
-  </p>
-  <a class="btn" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener">Quero agendar meu horário</a>
+  <p>Cada fio carrega possibilidades. Cada trança pode contar uma história. Na Entre Fios, acreditamos na beleza dos detalhes, na liberdade de expressão e no cuidado presente em cada criação.</p>
+  <a class="btn" data-zap href="#" target="_blank" rel="noopener">Quero agendar meu horário</a>
 </section>
 
 <!-- 11. RODAPÉ -->
 <footer>
   <div class="logo">Entre Fios</div>
   <p>Tranças, cuidado e identidade.</p>
-  <p>Atendimento em [CIDADE — ESTADO] · WhatsApp: [NÚMERO]</p>
-  <p class="fim">© [ANO] Entre Fios. Todos os direitos reservados.</p>
+  <p>Atendimento em <span data-local>Estância — Sergipe · Jardim Clea</span></p>
+  <p>WhatsApp: <span data-telefone>+55 79 9803-8292</span></p>
+  <p class="fim">© <span data-ano>2025</span> Entre Fios. Todos os direitos reservados.</p>
 </footer>
 
 <!-- WHATSAPP FLUTUANTE -->
-<a class="zap" href="https://wa.me/SEUNUMERO" target="_blank" rel="noopener" aria-label="WhatsApp">
+<a class="zap" data-zap href="#" target="_blank" rel="noopener" aria-label="WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.4.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.2-1.3c1.4.8 3 1.3 4.8 1.3 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
 </a>
 
-<!-- MODAL / LIGHTBOX -->
+<!-- MODAL -->
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="modal-fechar" id="modalFechar" aria-label="Fechar">✕</button>
   <button class="modal-seta anterior" id="modalAnterior" aria-label="Anterior">‹</button>
@@ -805,4 +777,4 @@ footer .fim{margin-top:22px;font-size:.72rem;letter-spacing:.14em;text-transform
 
 <script src="script.js"></script>
 </body>
-</html>
+</html>fffffffffffffff
