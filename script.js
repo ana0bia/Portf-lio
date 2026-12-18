@@ -204,11 +204,56 @@ const servicos = [
   { t:"Penteados", d:"Modelagens com cachos, babyliss e composições com tranças.", ind:"Para ocasiões especiais e produção de visual.", i:"✦", tags:["Cachos","Babyliss"], imgs:["fotos/finalizacao-1.jpg","fotos/finalizacao-2.jpg","fotos/finalizacao-3.jpg"] }
 ];
 
-/* ================= PORTFÓLIO ================= */
+/* ================= PORTFÓLIO (8 QUADRADINHOS) ================= */
 const trabalhos = [
-  {img:"fotos/trabalho01.jpg", t:"Box braids com divisões", cat:"Box Braids", d:"Box braids com divisões geométricas e acabamento com pontas soltas."},
-  {img:"fotos/trabalho02.jpg", t:"Nagô com desenho", cat:"Nagô", d:"Nagô com divisões combinadas e acabamento caprichado."},
-  {img:"fotos/trabalho03.jpg", t:"Trança tiara", cat:"Tiara", d:"Trança tiara com modelagem delicada."}
+  {
+    img:"fotos/trabalho01.jpg",
+    t:"Box braids com divisões",
+    cat:"Box Braids",
+    d:"Box braids com divisões geométricas e acabamento com pontas soltas."
+  },
+  {
+    img:"fotos/trabalho02.jpg",
+    t:"Nagô com desenho",
+    cat:"Nagô",
+    d:"Nagô com divisões combinadas e acabamento caprichado."
+  },
+  {
+    img:"fotos/trabalho03.jpg",
+    t:"Trança tiara",
+    cat:"Tiara",
+    d:"Trança tiara com modelagem delicada."
+  },
+  {
+    img:"fotos/trabalho04.jpg",
+    t:"Box braids com cacho",
+    cat:"Box Braids",
+    d:"Box braids com pontas cacheadas e movimento natural."
+  },
+  {
+    img:"fotos/trabalho05.jpg",
+    t:"Nagô lateral",
+    cat:"Nagô",
+    d:"Nagô lateral com desenho suave e acabamento delicado."
+  },
+  {
+    img:"fotos/trabalho06.jpg",
+    t:"Twist",
+    cat:"Twist",
+    d:"Torção de mechas com textura marcante e acabamento elegante."
+  },
+  {
+    img:"fotos/trabalho07.jpg",
+    t:"Escova modelada",
+    cat:"Penteados",
+    d:"Escova com movimento e acabamento leve para ocasiões especiais."
+  },
+  {
+    img:"fotos/trabalho08.jpg",
+    t:"Penteado lateral",
+    cat:"Penteados",
+    d:"Penteado lateral com ondas suaves, valorizando o rosto."
+  }
 ];
 
 /* ================= CUIDADOS ================= */
@@ -372,7 +417,7 @@ faq.forEach(item => {
   faqEl.appendChild(div);
 });
 
-/* ================= GALERIA ================= */
+/* ================= GALERIA (8 QUADRADINHOS) ================= */
 const galeria = document.getElementById('galeria');
 const filtros = document.getElementById('filtros');
 const cats = ['Todos', ...new Set(trabalhos.map(t => t.cat))];

@@ -316,7 +316,8 @@ section.bloco{max-width:1200px;margin:auto;padding:88px 20px}
 .filtro:hover{border-color:var(--terracota);color:var(--terracota)}
 .filtro.ativo{background:var(--carvao);border-color:var(--carvao);color:var(--creme)}
 
-.galeria{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+/* GALERIA: 8 QUADRADINHOS (4x2 desktop) */
+.galeria{display:grid;gap:16px;grid-template-columns:repeat(4,1fr)}
 .foto{
   position:relative;border-radius:var(--radius-sm);overflow:hidden;
   cursor:pointer;aspect-ratio:4/5;background:var(--areia);
@@ -503,6 +504,7 @@ footer .fim{margin-top:20px;font-size:.7rem;letter-spacing:.14em;text-transform:
 @media(max-width:1024px){
   .grid-tres{grid-template-columns:repeat(2,1fr)}
   .guia-grade{grid-template-columns:repeat(3,1fr)}
+  .galeria{grid-template-columns:repeat(3,1fr)}
 }
 @media(max-width:960px){
   .hero-grid,.sobre-grid,.cuidado-grid,.valores-grid,.contato-grid,.guia-dicas{grid-template-columns:1fr}
@@ -520,6 +522,7 @@ footer .fim{margin-top:20px;font-size:.7rem;letter-spacing:.14em;text-transform:
   section.bloco{padding:60px 16px}
   .grid-tres{grid-template-columns:1fr}
   .guia-grade{grid-template-columns:repeat(2,1fr)}
+  .galeria{grid-template-columns:repeat(2,1fr)}
   .modal-caixa{grid-template-columns:1fr}
   .modal-caixa img{min-height:220px;max-height:40vh}
   .modal-info{padding:22px}
@@ -541,6 +544,9 @@ footer .fim{margin-top:20px;font-size:.7rem;letter-spacing:.14em;text-transform:
   .trio{gap:4px}
   .guia-grade{grid-template-columns:1fr}
   .guia-unico{padding:20px 16px}
+}
+@media(max-width:420px){
+  .galeria{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -822,7 +828,8 @@ footer .fim{margin-top:20px;font-size:.7rem;letter-spacing:.14em;text-transform:
           <option>Box braids com cacho</option>
           <option>Entrelace / crochet braids</option>
           <option>Tranças laterais</option>
-          <option>Penteados e finalizações</option>
+          <option>Twist</option>
+          <option>Penteados</option>
           <option>Escova</option>
           <option>Babyliss</option>
           <option>Penteado lateral</option>
